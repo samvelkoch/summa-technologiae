@@ -3182,7 +3182,11 @@
    "group": "sci",
    "img": {
     "wiki": "de:George Gaylord Simpson",
-    "cap": "Джордж Гейлорд Симпсон"
+    "cap": "Джордж Гейлорд Симпсон",
+    "page": "https://de.wikipedia.org/wiki/George_Gaylord_Simpson",
+    "credit": "Википедия",
+    "src": "img/w/999f981b67c0.jpg",
+    "full": "img/w/full/999f981b67c0.jpg"
    }
   },
   {
@@ -3909,7 +3913,11 @@
      ],
      "img": {
       "wiki": "en:Wireheading",
-      "cap": "Самостимуляция: иллюстрация к опыту Олдса и Милнера."
+      "cap": "Самостимуляция: иллюстрация к опыту Олдса и Милнера.",
+      "page": "https://en.wikipedia.org/wiki/Wirehead_%28science_fiction%29",
+      "credit": "Википедия",
+      "src": "img/w/8c0de69f024a.jpg",
+      "full": "img/w/full/8c0de69f024a.jpg"
      }
     },
     {
@@ -3939,7 +3947,11 @@
      ],
      "img": {
       "wiki": "en:Mark I Perceptron",
-      "cap": "Mark I Perceptron."
+      "cap": "Mark I Perceptron.",
+      "page": "https://en.wikipedia.org/wiki/Mark_I_Perceptron",
+      "credit": "Википедия",
+      "src": "img/w/02edb7daebe9.jpg",
+      "full": "img/w/full/02edb7daebe9.jpg"
      }
     },
     {
@@ -4071,7 +4083,11 @@
      ],
      "img": {
       "wiki": "en:Ivan Sutherland",
-      "cap": "Айвен Сазерленд, автор первого VR-шлема."
+      "cap": "Айвен Сазерленд, автор первого VR-шлема.",
+      "page": "https://en.wikipedia.org/wiki/Ivan_Sutherland",
+      "credit": "Википедия",
+      "src": "img/w/2595d9cddc80.jpg",
+      "full": "img/w/full/2595d9cddc80.jpg"
      }
     },
     {
