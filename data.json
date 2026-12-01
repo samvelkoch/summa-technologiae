@@ -2604,7 +2604,11 @@
    "group": "author",
    "img": {
     "wiki": "en:Stanisław Lem",
-    "cap": "Станислав Лем"
+    "cap": "Станислав Лем",
+    "page": "https://en.wikipedia.org/wiki/Stanis%C5%82aw_Lem",
+    "credit": "Википедия",
+    "src": "img/w/8cd6135c161d.jpg",
+    "full": "img/w/full/8cd6135c161d.jpg"
    }
   },
   {
@@ -2637,7 +2641,11 @@
    "group": "sci",
    "img": {
     "wiki": "en:Iosif Shklovsky",
-    "cap": "Иосиф Шкловский"
+    "cap": "Иосиф Шкловский",
+    "page": "https://en.wikipedia.org/wiki/Iosif_Shklovsky",
+    "credit": "Википедия",
+    "src": "img/w/e7fc5dbbbe3e.jpg",
+    "full": "img/w/full/e7fc5dbbbe3e.jpg"
    }
   },
   {
@@ -2654,7 +2662,11 @@
    "group": "sci",
    "img": {
     "wiki": "en:Sebastian von Hoerner",
-    "cap": "Себастьян фон Хорнер"
+    "cap": "Себастьян фон Хорнер",
+    "page": "https://en.wikipedia.org/wiki/Sebastian_von_Hoerner",
+    "credit": "Википедия",
+    "src": "img/w/ce2ddae66b09.jpg",
+    "full": "img/w/full/ce2ddae66b09.jpg"
    }
   },
   {
@@ -2669,7 +2681,11 @@
    "group": "sci",
    "img": {
     "wiki": "en:Frank Drake",
-    "cap": "Фрэнк Дрейк"
+    "cap": "Фрэнк Дрейк",
+    "page": "https://en.wikipedia.org/wiki/Frank_Drake",
+    "credit": "Википедия",
+    "src": "img/w/b495329bfc5d.jpg",
+    "full": "img/w/full/b495329bfc5d.jpg"
    }
   },
   {
@@ -2684,7 +2700,11 @@
    "group": "sci",
    "img": {
     "wiki": "en:Nikolai Kardashev",
-    "cap": "Николай Кардашев"
+    "cap": "Николай Кардашев",
+    "page": "https://en.wikipedia.org/wiki/Nikolai_Kardashev",
+    "credit": "Википедия",
+    "src": "img/w/af92fa59f36d.jpg",
+    "full": "img/w/full/af92fa59f36d.jpg"
    }
   },
   {
@@ -2701,7 +2721,11 @@
    "group": "sci",
    "img": {
     "wiki": "en:Freeman Dyson",
-    "cap": "Фримен Дайсон"
+    "cap": "Фримен Дайсон",
+    "page": "https://en.wikipedia.org/wiki/Freeman_Dyson",
+    "credit": "Википедия",
+    "src": "img/w/fc34f7b7c38c.jpg",
+    "full": "img/w/full/fc34f7b7c38c.jpg"
    }
   },
   {
@@ -2717,7 +2741,11 @@
    "group": "sci",
    "img": {
     "wiki": "en:Carl Sagan",
-    "cap": "Карл Саган"
+    "cap": "Карл Саган",
+    "page": "https://en.wikipedia.org/wiki/Carl_Sagan",
+    "credit": "Википедия",
+    "src": "img/w/e5861af7f970.jpg",
+    "full": "img/w/full/e5861af7f970.jpg"
    }
   },
   {
@@ -2758,7 +2786,11 @@
    "group": "sci",
    "img": {
     "wiki": "en:Patrick Blackett",
-    "cap": "Патрик Блэкетт"
+    "cap": "Патрик Блэкетт",
+    "page": "https://en.wikipedia.org/wiki/Patrick_Blackett",
+    "credit": "Википедия",
+    "src": "img/w/39b3a61cbb28.jpg",
+    "full": "img/w/full/39b3a61cbb28.jpg"
    }
   },
   {
@@ -2785,7 +2817,11 @@
    "group": "sci",
    "img": {
     "wiki": "en:Claude Lévi-Strauss",
-    "cap": "Клод Леви-Строс"
+    "cap": "Клод Леви-Строс",
+    "page": "https://en.wikipedia.org/wiki/Claude_L%C3%A9vi-Strauss",
+    "credit": "Википедия",
+    "src": "img/w/bec5823240bb.jpg",
+    "full": "img/w/full/bec5823240bb.jpg"
    }
   },
   {
@@ -2801,7 +2837,11 @@
    "group": "sci",
    "img": {
     "wiki": "en:Norbert Wiener",
-    "cap": "Норберт Винер"
+    "cap": "Норберт Винер",
+    "page": "https://en.wikipedia.org/wiki/Norbert_Wiener",
+    "credit": "Википедия",
+    "src": "img/w/aae609950cc7.jpg",
+    "full": "img/w/full/aae609950cc7.jpg"
    }
   },
   {
@@ -2819,7 +2859,11 @@
    "group": "sci",
    "img": {
     "wiki": "en:W. Ross Ashby",
-    "cap": "У. Росс Эшби"
+    "cap": "У. Росс Эшби",
+    "page": "https://en.wikipedia.org/wiki/W._Ross_Ashby",
+    "credit": "Википедия",
+    "src": "img/w/71804d24dde0.jpg",
+    "full": "img/w/full/71804d24dde0.jpg"
    }
   },
   {
@@ -2835,7 +2879,11 @@
    "group": "sci",
    "img": {
     "wiki": "en:Stafford Beer",
-    "cap": "Стаффорд Бир"
+    "cap": "Стаффорд Бир",
+    "page": "https://en.wikipedia.org/wiki/Stafford_Beer",
+    "credit": "Википедия",
+    "src": "img/w/58e3c13cbfb9.jpg",
+    "full": "img/w/full/58e3c13cbfb9.jpg"
    }
   },
   {
@@ -2851,7 +2899,11 @@
    "group": "sci",
    "img": {
     "wiki": "en:Alan Turing",
-    "cap": "Алан Тьюринг"
+    "cap": "Алан Тьюринг",
+    "page": "https://en.wikipedia.org/wiki/Alan_Turing",
+    "credit": "Википедия",
+    "src": "img/w/1fcf62a8156d.jpg",
+    "full": "img/w/full/1fcf62a8156d.jpg"
    }
   },
   {
@@ -2892,7 +2944,11 @@
    "group": "sci",
    "img": {
     "wiki": "en:Frank Rosenblatt",
-    "cap": "Фрэнк Розенблатт"
+    "cap": "Фрэнк Розенблатт",
+    "page": "https://en.wikipedia.org/wiki/Frank_Rosenblatt",
+    "credit": "Википедия",
+    "src": "img/w/04e8e9fd7478.jpg",
+    "full": "img/w/full/04e8e9fd7478.jpg"
    }
   },
   {
@@ -2909,7 +2965,11 @@
    "group": "sci",
    "img": {
     "wiki": "en:Kurt Gödel",
-    "cap": "Курт Гёдель"
+    "cap": "Курт Гёдель",
+    "page": "https://en.wikipedia.org/wiki/Kurt_G%C3%B6del",
+    "credit": "Википедия",
+    "src": "img/w/8115e7faba51.jpg",
+    "full": "img/w/full/8115e7faba51.jpg"
    }
   },
   {
@@ -2939,7 +2999,11 @@
    "group": "sci",
    "img": {
     "wiki": "en:Bertrand Russell",
-    "cap": "Бертран Рассел"
+    "cap": "Бертран Рассел",
+    "page": "https://en.wikipedia.org/wiki/Bertrand_Russell",
+    "credit": "Википедия",
+    "src": "img/w/7346059ca142.jpg",
+    "full": "img/w/full/7346059ca142.jpg"
    }
   },
   {
@@ -2957,7 +3021,11 @@
    "group": "sci",
    "img": {
     "wiki": "en:Albert Einstein",
-    "cap": "Альберт Эйнштейн"
+    "cap": "Альберт Эйнштейн",
+    "page": "https://en.wikipedia.org/wiki/Albert_Einstein",
+    "credit": "Википедия",
+    "src": "img/w/d1f3e3e162e1.jpg",
+    "full": "img/w/full/d1f3e3e162e1.jpg"
    }
   },
   {
@@ -2973,7 +3041,11 @@
    "group": "sci",
    "img": {
     "wiki": "en:Werner Heisenberg",
-    "cap": "Вернер Гейзенберг"
+    "cap": "Вернер Гейзенберг",
+    "page": "https://en.wikipedia.org/wiki/Werner_Heisenberg",
+    "credit": "Википедия",
+    "src": "img/w/481d59ece595.jpg",
+    "full": "img/w/full/481d59ece595.jpg"
    }
   },
   {
@@ -2988,7 +3060,11 @@
    "group": "sci",
    "img": {
     "wiki": "en:Sigmund Freud",
-    "cap": "Зигмунд Фрейд"
+    "cap": "Зигмунд Фрейд",
+    "page": "https://en.wikipedia.org/wiki/Sigmund_Freud",
+    "credit": "Википедия",
+    "src": "img/w/7849ac31c3dd.jpg",
+    "full": "img/w/full/7849ac31c3dd.jpg"
    }
   },
   {
@@ -3003,7 +3079,11 @@
    "group": "sci",
    "img": {
     "wiki": "en:Jeremy Bentham",
-    "cap": "Иеремия Бентам"
+    "cap": "Иеремия Бентам",
+    "page": "https://en.wikipedia.org/wiki/Jeremy_Bentham",
+    "credit": "Википедия",
+    "src": "img/w/8fd049e9b5e4.jpg",
+    "full": "img/w/full/8fd049e9b5e4.jpg"
    }
   },
   {
@@ -3029,7 +3109,11 @@
    "group": "writer",
    "img": {
     "wiki": "en:Aldous Huxley",
-    "cap": "Олдос Хаксли"
+    "cap": "Олдос Хаксли",
+    "page": "https://en.wikipedia.org/wiki/Aldous_Huxley",
+    "credit": "Википедия",
+    "src": "img/w/7bc8531cbc20.jpg",
+    "full": "img/w/full/7bc8531cbc20.jpg"
    }
   },
   {
@@ -3060,7 +3144,11 @@
    "group": "sci",
    "img": {
     "wiki": "en:Fred Hoyle",
-    "cap": "Фред Хойл"
+    "cap": "Фред Хойл",
+    "page": "https://en.wikipedia.org/wiki/Fred_Hoyle",
+    "credit": "Википедия",
+    "src": "img/w/8bfa70adb98e.jpg",
+    "full": "img/w/full/8bfa70adb98e.jpg"
    }
   },
   {
@@ -3075,7 +3163,11 @@
    "group": "sci",
    "img": {
     "wiki": "en:J. B. S. Haldane",
-    "cap": "Дж. Б. С. Холдейн"
+    "cap": "Дж. Б. С. Холдейн",
+    "page": "https://en.wikipedia.org/wiki/J._B._S._Haldane",
+    "credit": "Википедия",
+    "src": "img/w/80ebf447e976.jpg",
+    "full": "img/w/full/80ebf447e976.jpg"
    }
   },
   {
@@ -3105,7 +3197,11 @@
    "group": "sci",
    "img": {
     "wiki": "en:Julian Huxley",
-    "cap": "Джулиан Хаксли"
+    "cap": "Джулиан Хаксли",
+    "page": "https://en.wikipedia.org/wiki/Julian_Huxley",
+    "credit": "Википедия",
+    "src": "img/w/425045c04c0a.jpg",
+    "full": "img/w/full/425045c04c0a.jpg"
    }
   },
   {
@@ -3120,7 +3216,11 @@
    "group": "sci",
    "img": {
     "wiki": "en:Ludwig von Bertalanffy",
-    "cap": "Людвиг фон Берталанфи"
+    "cap": "Людвиг фон Берталанфи",
+    "page": "https://en.wikipedia.org/wiki/Ludwig_von_Bertalanffy",
+    "credit": "Википедия",
+    "src": "img/w/26af5b0a420b.jpg",
+    "full": "img/w/full/26af5b0a420b.jpg"
    }
   },
   {
@@ -3161,7 +3261,11 @@
    "group": "sci",
    "img": {
     "wiki": "en:Manfred Clynes",
-    "cap": "Манфред Клайнс"
+    "cap": "Манфред Клайнс",
+    "page": "https://en.wikipedia.org/wiki/Manfred_Clynes",
+    "credit": "Википедия",
+    "src": "img/w/eea60af6a6b1.jpg",
+    "full": "img/w/full/eea60af6a6b1.jpg"
    }
   },
   {
@@ -3176,7 +3280,11 @@
    "group": "sci",
    "img": {
     "wiki": "en:J. B. Rhine",
-    "cap": "Джозеф Бэнкс Райн"
+    "cap": "Джозеф Бэнкс Райн",
+    "page": "https://en.wikipedia.org/wiki/Joseph_Banks_Rhine",
+    "credit": "Википедия",
+    "src": "img/w/96c04a2fd61a.jpg",
+    "full": "img/w/full/96c04a2fd61a.jpg"
    }
   },
   {
@@ -3206,7 +3314,11 @@
    "group": "writer",
    "img": {
     "wiki": "en:Arthur C. Clarke",
-    "cap": "Артур Кларк"
+    "cap": "Артур Кларк",
+    "page": "https://en.wikipedia.org/wiki/Arthur_C._Clarke",
+    "credit": "Википедия",
+    "src": "img/w/3d03349fed36.jpg",
+    "full": "img/w/full/3d03349fed36.jpg"
    }
   },
   {
@@ -3221,7 +3333,11 @@
    "group": "sci",
    "img": {
     "wiki": "en:Carl Linnaeus",
-    "cap": "Карл Линней"
+    "cap": "Карл Линней",
+    "page": "https://en.wikipedia.org/wiki/Carl_Linnaeus",
+    "credit": "Википедия",
+    "src": "img/w/d98f834a802e.jpg",
+    "full": "img/w/full/d98f834a802e.jpg"
    }
   },
   {
@@ -3234,7 +3350,11 @@
    "group": "critic",
    "img": {
     "wiki": "en:Leszek Kołakowski",
-    "cap": "Лешек Колаковский"
+    "cap": "Лешек Колаковский",
+    "page": "https://en.wikipedia.org/wiki/Leszek_Ko%C5%82akowski",
+    "credit": "Википедия",
+    "src": "img/w/b50b824490b9.jpg",
+    "full": "img/w/full/b50b824490b9.jpg"
    }
   }
  ],
@@ -3646,7 +3766,11 @@
      ],
      "img": {
       "wiki": "en:Stanisław Lem",
-      "cap": "Станислав Лем."
+      "cap": "Станислав Лем.",
+      "page": "https://en.wikipedia.org/wiki/Stanis%C5%82aw_Lem",
+      "credit": "Википедия",
+      "src": "img/w/8cd6135c161d.jpg",
+      "full": "img/w/full/8cd6135c161d.jpg"
      }
     },
     {
@@ -3659,7 +3783,11 @@
      ],
      "img": {
       "wiki": "en:Thomas Aquinas",
-      "cap": "Фома Аквинский. Карло Кривелли, XV век."
+      "cap": "Фома Аквинский. Карло Кривелли, XV век.",
+      "page": "https://en.wikipedia.org/wiki/Thomas_Aquinas",
+      "credit": "Википедия",
+      "src": "img/w/063942eb258d.jpg",
+      "full": "img/w/full/063942eb258d.jpg"
      }
     },
     {
@@ -3681,7 +3809,11 @@
      ],
      "img": {
       "wiki": "en:Leszek Kołakowski",
-      "cap": "Лешек Колаковский."
+      "cap": "Лешек Колаковский.",
+      "page": "https://en.wikipedia.org/wiki/Leszek_Ko%C5%82akowski",
+      "credit": "Википедия",
+      "src": "img/w/b50b824490b9.jpg",
+      "full": "img/w/full/b50b824490b9.jpg"
      }
     },
     {
@@ -3730,7 +3862,11 @@
      ],
      "img": {
       "wiki": "en:Norbert Wiener",
-      "cap": "Норберт Винер."
+      "cap": "Норберт Винер.",
+      "page": "https://en.wikipedia.org/wiki/Norbert_Wiener",
+      "credit": "Википедия",
+      "src": "img/w/aae609950cc7.jpg",
+      "full": "img/w/full/aae609950cc7.jpg"
      }
     },
     {
@@ -3756,7 +3892,11 @@
      ],
      "img": {
       "wiki": "en:Alan Turing",
-      "cap": "Алан Тьюринг."
+      "cap": "Алан Тьюринг.",
+      "page": "https://en.wikipedia.org/wiki/Alan_Turing",
+      "credit": "Википедия",
+      "src": "img/w/1fcf62a8156d.jpg",
+      "full": "img/w/full/1fcf62a8156d.jpg"
      }
     },
     {
@@ -3782,7 +3922,11 @@
      ],
      "img": {
       "wiki": "en:Sputnik 1",
-      "cap": "Копия «Спутника-1»."
+      "cap": "Копия «Спутника-1».",
+      "page": "https://en.wikipedia.org/wiki/Sputnik_1",
+      "credit": "Википедия",
+      "src": "img/w/e58c8b85fb80.jpg",
+      "full": "img/w/full/e58c8b85fb80.jpg"
      }
     },
     {
@@ -3808,7 +3952,11 @@
      ],
      "img": {
       "wiki": "en:Project Ozma",
-      "cap": "Радиотелескоп в Грин-Бэнк, где шёл проект «Озма»."
+      "cap": "Радиотелескоп в Грин-Бэнк, где шёл проект «Озма».",
+      "page": "https://en.wikipedia.org/wiki/Project_Ozma",
+      "credit": "Википедия",
+      "src": "img/w/b46334f751a7.jpg",
+      "full": "img/w/full/b46334f751a7.jpg"
      }
     },
     {
@@ -3830,7 +3978,11 @@
      ],
      "img": {
       "wiki": "en:Yuri Gagarin",
-      "cap": "Юрий Гагарин."
+      "cap": "Юрий Гагарин.",
+      "page": "https://en.wikipedia.org/wiki/Yuri_Gagarin",
+      "credit": "Википедия",
+      "src": "img/w/cc39cbc2b748.jpg",
+      "full": "img/w/full/cc39cbc2b748.jpg"
      }
     },
     {
@@ -3852,7 +4004,11 @@
      ],
      "img": {
       "wiki": "en:Iosif Shklovsky",
-      "cap": "Иосиф Шкловский."
+      "cap": "Иосиф Шкловский.",
+      "page": "https://en.wikipedia.org/wiki/Iosif_Shklovsky",
+      "credit": "Википедия",
+      "src": "img/w/e7fc5dbbbe3e.jpg",
+      "full": "img/w/full/e7fc5dbbbe3e.jpg"
      }
     },
     {
@@ -3865,7 +4021,11 @@
      ],
      "img": {
       "wiki": "en:Sensorama",
-      "cap": "Сенсорама Мортона Хейлига."
+      "cap": "Сенсорама Мортона Хейлига.",
+      "page": "https://en.wikipedia.org/wiki/Sensorama",
+      "credit": "Википедия",
+      "src": "img/w/b009f9c691c6.jpg",
+      "full": "img/w/full/b009f9c691c6.jpg"
      }
     },
     {
@@ -3887,7 +4047,11 @@
      ],
      "img": {
       "wiki": "en:Nikolai Kardashev",
-      "cap": "Николай Кардашев."
+      "cap": "Николай Кардашев.",
+      "page": "https://en.wikipedia.org/wiki/Nikolai_Kardashev",
+      "credit": "Википедия",
+      "src": "img/w/af92fa59f36d.jpg",
+      "full": "img/w/full/af92fa59f36d.jpg"
      }
     }
    ]
@@ -3921,7 +4085,11 @@
      ],
      "img": {
       "wiki": "en:Project Cybersyn",
-      "cap": "Операционная комната Cybersyn (реконструкция)."
+      "cap": "Операционная комната Cybersyn (реконструкция).",
+      "page": "https://en.wikipedia.org/wiki/Project_Cybersyn",
+      "credit": "Википедия",
+      "src": "img/w/a45ccc427ace.jpg",
+      "full": "img/w/full/a45ccc427ace.jpg"
      }
     },
     {
@@ -3952,7 +4120,11 @@
      ],
      "img": {
       "wiki": "en:Deep Blue (chess computer)",
-      "cap": "Шкаф Deep Blue в музее."
+      "cap": "Шкаф Deep Blue в музее.",
+      "page": "https://en.wikipedia.org/wiki/Deep_Blue_%28chess_computer%29",
+      "credit": "Википедия",
+      "src": "img/w/080d3f9fe6d0.jpg",
+      "full": "img/w/full/080d3f9fe6d0.jpg"
      }
     },
     {
