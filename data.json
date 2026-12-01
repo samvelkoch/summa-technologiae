@@ -2622,7 +2622,7 @@
    ],
    "group": "author",
    "img": {
-    "wiki": "ru:Парин, Василий Васильевич",
+    "wiki": "uk:Василь Васильович Парін",
     "cap": "Василий Парин"
    }
   },
@@ -2770,7 +2770,7 @@
    ],
    "group": "writer",
    "img": {
-    "wiki": "en:Olaf Stapledon",
+    "wiki": "ru:Стэплдон, Олаф",
     "cap": "Олаф Стэплдон"
    }
   },
@@ -2917,7 +2917,7 @@
    ],
    "group": "sci",
    "img": {
-    "wiki": "en:Gilbert Ryle",
+    "wiki": "ru:Райл, Гилберт",
     "cap": "Гилберт Райл"
    }
   },
@@ -2983,7 +2983,7 @@
    ],
    "group": "sci",
    "img": {
-    "wiki": "en:Alonzo Church",
+    "wiki": "ru:Чёрч, Алонзо",
     "cap": "Алонзо Чёрч"
    }
   },
@@ -3127,7 +3127,7 @@
    ],
    "group": "sci",
    "img": {
-    "wiki": "en:Ivan Schmalhausen",
+    "wiki": "ru:Шмальгаузен, Иван Иванович",
     "cap": "Иван Шмальгаузен"
    }
   },
@@ -3181,7 +3181,7 @@
    ],
    "group": "sci",
    "img": {
-    "wiki": "en:George Gaylord Simpson",
+    "wiki": "de:George Gaylord Simpson",
     "cap": "Джордж Гейлорд Симпсон"
    }
   },
@@ -3245,7 +3245,7 @@
    ],
    "group": "writer",
    "img": {
-    "wiki": "ru:Днепров, Анатолий",
+    "wiki": "ru:Днепров, Анатолий Петрович",
     "cap": "Анатолий Днепров"
    }
   },
@@ -3298,7 +3298,7 @@
    ],
    "group": "sci",
    "img": {
-    "wiki": "en:Alexey Lyapunov",
+    "wiki": "ru:Ляпунов, Алексей Андреевич",
     "cap": "Алексей Ляпунов"
    }
   },
@@ -3878,7 +3878,7 @@
       "z1"
      ],
      "img": {
-      "wiki": "en:Alexey Lyapunov",
+      "wiki": "ru:Ляпунов, Алексей Андреевич",
       "cap": "Алексей Ляпунов."
      }
     },
@@ -3908,8 +3908,8 @@
       "6c"
      ],
      "img": {
-      "wiki": "en:Brain stimulation reward",
-      "cap": "Схема опыта самостимуляции."
+      "wiki": "en:Wireheading",
+      "cap": "Самостимуляция: иллюстрация к опыту Олдса и Милнера."
      }
     },
     {
@@ -3938,7 +3938,7 @@
       "4o"
      ],
      "img": {
-      "wiki": "en:Perceptron",
+      "wiki": "en:Mark I Perceptron",
       "cap": "Mark I Perceptron."
      }
     },
@@ -4070,8 +4070,8 @@
       "6b"
      ],
      "img": {
-      "wiki": "en:The Sword of Damocles (virtual reality)",
-      "cap": "Шлем Сазерленда."
+      "wiki": "en:Ivan Sutherland",
+      "cap": "Айвен Сазерленд, автор первого VR-шлема."
      }
     },
     {
