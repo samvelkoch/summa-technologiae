@@ -1,0 +1,29 @@
+# Сумма технологии — спутник
+
+Путеводитель по книге Станислава Лема «Сумма технологии» (1964; русский перевод 1968): логика глав, суть каждого раздела, словарь понятий, прогнозы и что из них сбылось, люди, цитаты и эпоха.
+
+Сайт: https://samvelkoch.github.io/summa-technologiae/
+
+## Устройство
+
+| Файл | Что внутри |
+| --- | --- |
+| `index.html` | Разметка: шапка с поиском, 7 вкладок, страница раздела |
+| `style.css` | Базовые стили (общие с «К востоку от Эдема») |
+| `summa.css` | Стили этого сайта |
+| `theme.js` | Темы оформления, выбор в `localStorage` |
+| `app.js` | Рендер из `data.json`, маршруты `#book`, `#s-6a`, `#t-phantomatics`, `#f-vr`, `#p-wiener`, `#terms`, `#forecast`, `#ideas`, `#people`, `#quotes`, `#world` |
+| `data.json` | Весь контент |
+| `tools/fetch_images.py` | Скачивает картинки (GitHub Actions) |
+
+## data.json
+
+- `chapters` — 8 глав + предисловия (`n: 0`) и заключение (`n: 9`).
+- `sections` — 73 раздела: `id` (`6a`, `pre-2`, `z1`), `ch`, `title`, `thesis`, `summary[]`, `terms[]`, `people[]`, `src` (номер файла текста).
+- `terms` — понятия: `def`, `secs[]`, `re` (регулярка для автоссылок), `today`, `lem` (слово Лема).
+- `forecasts` — `lem` (что у Лема), `now` (факт), `reading` (трактовка), `status`: `yes | part | open | no`.
+- `people`, `quotes`, `themes`, `world` (разделы «Эпохи», у пунктов `kind: fact | reading`), `ideas` (узлы, связи `+`/`-`, `flow` — логика книги).
+- Картинки: `img: {wiki: "en:Title", cap}` — Action подставит `src`, `full`, `page`.
+
+Проверка локально: `python3 -m http.server` → http://localhost:8000.
+После правок app.js / CSS увеличивай `?v=N` в index.html.

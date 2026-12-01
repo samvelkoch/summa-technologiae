@@ -1,0 +1,90 @@
+/* Дополнения к style.css для «Суммы технологии». Монохром. */
+.gsearch{position:relative;flex:1 1 260px;max-width:420px}
+.gsearch .search{min-height:42px;font-size:.95rem}
+.gres{position:absolute;z-index:30;left:0;right:0;top:calc(100% + 6px);background:var(--surface);border:1px solid var(--rule);border-radius:12px;box-shadow:0 8px 28px rgba(0,0,0,.12);max-height:60vh;overflow:auto;padding:6px}
+.gres p{padding:10px 12px}
+a.gr{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:8px;text-decoration:none;color:var(--ink)}
+a.gr:hover,a.gr:focus-visible{background:var(--lupine-soft)}
+a.gr b{font-weight:600;font-size:.95rem;line-height:1.35}
+a.gr span{font:400 .74rem var(--f-mono);color:var(--muted)}
+.lead.big{font-size:1.15em;max-width:var(--measure)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:560px}
+@media (min-width:700px){.stats{grid-template-columns:repeat(6,1fr)}}
+.stat{display:flex;flex-direction:column;align-items:flex-start;padding:10px 12px;border:1px solid var(--rule);border-radius:12px;background:var(--surface)}
+.stat b{font:700 1.6rem/1.1 var(--f-display)}
+.stat span{font-size:.8rem;color:var(--muted)}
+.flow{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0;max-width:var(--measure);counter-reset:f}
+.flow li{position:relative;padding:0 0 18px 28px;border-left:2px solid var(--rule);margin-left:6px}
+.flow li:last-child{border-left-color:transparent;padding-bottom:0}
+.flow li::before{content:"";position:absolute;left:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--ink)}
+.flow .fl-h{font:700 1.15rem/1.3 var(--f-display);color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule)}
+.flow p{margin-top:2px;color:var(--muted)}
+#toc{display:grid;gap:16px}
+@media (min-width:900px){#toc{grid-template-columns:1fr 1fr}}
+.chap-h{display:flex;gap:14px;align-items:flex-start}
+.chn{flex:none;width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--bg);display:flex;align-items:center;justify-content:center;font:700 1.3rem var(--f-display)}
+.chap-h h3{font-size:1.45rem}
+.chs{font-size:.98rem}
+.slist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;border-top:1px solid var(--rule)}
+.slist li{border-bottom:1px solid var(--rule)}
+a.srow{display:flex;gap:12px;padding:10px 2px;text-decoration:none;color:var(--ink)}
+a.srow:hover .st2 b{text-decoration:underline}
+.sl{flex:none;width:18px;font:500 .85rem/1.6 var(--f-mono);color:var(--muted)}
+.st2{display:flex;flex-direction:column;gap:2px;min-width:0}
+.st2 b{font-weight:600;line-height:1.35}
+.st2 span{font-size:.9rem;color:var(--muted);line-height:1.45}
+.thesis{font:500 1.25rem/1.45 var(--f-display);font-style:italic;max-width:var(--measure)}
+.sgrid{grid-template-columns:repeat(auto-fill,minmax(48px,1fr))}
+a.cp-cell{display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:.9rem;padding:0 6px}
+a.cp-cell.wide{grid-column:span 3;font-size:.8rem;text-align:center;line-height:1.2}
+.tlist{display:flex;flex-direction:column;gap:10px}
+.tlist.big{margin-top:12px}
+.tcard{gap:0;padding:0}
+.tcard>summary{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:14px 18px;cursor:pointer;list-style:none}
+.tcard>summary::-webkit-details-marker{display:none}
+.tcard h3{font-size:1.15rem;display:flex;align-items:center;gap:8px}
+.tcard[open] .wchev{transform:rotate(45deg)}
+.tbody{padding:0 18px 16px;display:flex;flex-direction:column;gap:10px;max-width:var(--measure)}
+.lem{font:600 .7rem/1 var(--f-mono);border:1px solid var(--ink);border-radius:4px;padding:3px 5px}
+.today{font-size:.93rem;padding:10px 12px;border-radius:10px;background:var(--lupine-soft)}
+.rel{font-size:.93rem}
+.rel a,.idea-card a{color:var(--ink)}
+.secl{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.9rem}
+.flist{display:grid;gap:14px;margin-top:4px}
+@media (min-width:900px){.flist{grid-template-columns:1fr 1fr}}
+.fcard{gap:12px}
+.ftop{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.fst{font:600 .78rem/1 var(--f-mono);text-transform:uppercase;letter-spacing:.06em;padding:6px 9px;border-radius:6px;border:1px solid var(--ink)}
+.st-yes .fst{background:var(--ink);color:var(--bg)}
+.st-part .fst{background:linear-gradient(90deg,var(--ink) 50%,transparent 50%);color:var(--ink);text-shadow:0 0 3px var(--bg),0 0 3px var(--bg)}
+.st-open .fst{border-style:dashed}
+.st-no .fst{text-decoration:line-through;border-color:var(--muted);color:var(--muted)}
+.fcard h3{font-size:1.3rem}
+.fl,.fn,.fr{display:flex;flex-direction:column;gap:4px}
+.who{font:500 .74rem var(--f-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);display:flex;gap:8px;align-items:center}
+.fl p:not(.who){font-family:var(--f-display);font-size:1.08rem}
+.fr{padding-left:12px;border-left:2px dashed var(--rule)}
+.pg-h{margin:18px 0 10px}
+.pgrid{display:grid;gap:12px}
+@media (min-width:760px){.pgrid{grid-template-columns:1fr 1fr}}
+.pcard2{flex-direction:row;gap:14px;align-items:flex-start}
+.pcard2 .pb{display:flex;flex-direction:column;gap:6px;min-width:0}
+.pcard2 h3{font-size:1.2rem}
+.pcard2 h3 small{font:400 .78rem var(--f-mono);color:var(--muted)}
+.who2{color:var(--muted);font-size:.93rem}
+.wimg.small{width:84px;margin:0}
+.wimg.small>a{padding-top:120%}
+.qc{font-size:.95rem;color:var(--muted)}
+.idea-card{gap:8px;margin-top:12px}
+.idea-card h4{font:700 1.3rem var(--f-display)}
+#idea-svg{width:100%;max-height:640px}
+.flash{animation:flash 1.6s ease-out}
+@keyframes flash{0%{box-shadow:0 0 0 3px var(--ink)}100%{box-shadow:0 0 0 0 transparent}}
+.foot a+a{margin-left:0}
+@media (max-width:560px){.brand{flex-direction:column;align-items:stretch}.gsearch{max-width:none;flex:none}.pcard2{flex-direction:column}.wimg.small{width:110px}}
+.cp-main{min-width:0}.cp-main span{overflow:hidden;text-overflow:ellipsis;min-width:0}
+#idea-svg .in-t{font-size:17px}
+@media (min-width:820px){#idea-svg .in-t{font-size:14px}}
+#idea-svg .in-t{font-size:18px}
+@media (min-width:820px){#idea-svg{max-height:720px}#idea-svg .in-t{font-size:15px}}
+.idea-card h4{font:700 1.4rem/1.2 var(--f-display);text-transform:none;letter-spacing:0;color:var(--ink)}

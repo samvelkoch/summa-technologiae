@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Как сделан этот спутник</title>
+<meta name="description" content="Как устроен спутник к «Сумме технологии» Лема и чем он отличается от дневника чтения «К востоку от Эдема».">
+<meta name="theme-color" content="#f5f5f5">
+<script>(function(){var m='light';try{m=localStorage.getItem('sum-theme-mode')||'light';}catch(e){}if(m!=='auto')document.documentElement.setAttribute('data-theme',m);})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;1,500&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body class="doc">
+<header class="top">
+  <div class="wrap">
+    <div class="top-row"><a class="back" href="./">← К спутнику</a><button class="theme-btn" id="theme-btn" type="button" aria-label="Тема оформления"></button></div>
+  </div>
+</header>
+
+<main class="wrap doc-main">
+  <header class="doc-head">
+    <p class="eyebrow">Как это сделано</p>
+    <h1>Путеводитель по книге, <em>которую можно не читать подряд</em></h1>
+    <p class="doc-lead">«Сумма технологии» — плотная книга-рассуждение 1964 года. Этот сайт собран Claude по полному тексту русского перевода: чтобы в неё можно было войти с любого места и сразу понять, о чём раздел, какие слова придумал Лем и что из его догадок сбылось.</p>
+  </header>
+
+  <nav class="doc-toc" aria-label="Содержание">
+    <a href="#idea">Идея</a><a href="#principles">Принципы</a><a href="#sections">Разделы</a><a href="#tech">Как устроено</a><a href="#eden">Родство с «Эдемом»</a>
+  </nav>
+
+  <section id="idea" class="doc-sec">
+    <h2>Идея</h2>
+    <p>У романа есть сюжет, у «Суммы» — цепочка доводов. Её трудно читать линейно и легко потерять нить: Лем переходит от звёзд к клеткам, от кибернетики к вере. Поэтому спутник здесь не дневник, который растёт по главам, а карта всей книги сразу: логика глав, оглавление с сутью каждого раздела, словарь, люди и прогнозы.</p>
+    <p>Спойлеров в нон-фикшне почти нет, поэтому граница чтения не нужна: на сайте вся книга целиком.</p>
+  </section>
+
+  <section id="principles" class="doc-sec">
+    <h2>Принципы</h2>
+    <ol class="doc-list">
+      <li><b>Опора на текст.</b> Книга разрезана на 74 раздела. Пересказы, термины и цитаты сверены с текстом; у каждого элемента есть ссылка на раздел.</li>
+      <li><b>Факт отдельно, трактовка отдельно.</b> Что сбылось — факт о сегодняшнем дне с датами. Наша оценка или параллель помечена как трактовка.</li>
+      <li><b>Лем не пророк.</b> Он сам говорил, что не предсказывает, а очерчивает возможное. Поэтому «сбылось» — наша оценка, а не его ставка.</li>
+      <li><b>Слова Лема видны.</b> Понятия, которые он придумал (фантоматика, имитология, пантокреатика…), помечены буквой Л.</li>
+      <li><b>Всё связано.</b> Понятия и имена в тексте — ссылки; у понятия видно, в каких разделах оно звучит и к каким прогнозам относится.</li>
+      <li><b>Читатель ничего не поддерживает.</b> Разделов, которые надо заполнять самому, нет.</li>
+      <li><b>Качество картинок важнее формальностей.</b> Портреты и иллюстрации взяты из Википедии в лучшем доступном разрешении, со ссылкой на источник.</li>
+    </ol>
+  </section>
+
+  <section id="sections" class="doc-sec">
+    <h2>Разделы</h2>
+    <dl class="doc-defs">
+      <dt><a href="./#book">Книга</a></dt><dd>Логика глав одной цепочкой и оглавление. Страница раздела: суть, пересказ, понятия, что сбылось, цитаты, люди и контекст.</dd>
+      <dt><a href="./#terms">Понятия</a></dt><dd>Словарь книги с фильтром по главам и пометкой «сегодня».</dd>
+      <dt><a href="./#forecast">Прогнозы</a></dt><dd>Что Лем допускал в 1964 году и где мы сейчас: сбылось, отчасти, пока нет, не сбылось.</dd>
+      <dt><a href="./#ideas">Идеи</a></dt><dd>Карта главных идей: где они усиливают друг друга, а где спорят.</dd>
+      <dt><a href="./#people">Люди</a></dt><dd>Учёные, писатели и критики, на которых опирается Лем или с которыми спорит.</dd>
+      <dt><a href="./#quotes">Цитаты</a></dt><dd>Выбор Claude по всей книге, с темами и комментарием.</dd>
+      <dt><a href="./#world">Эпоха</a></dt><dd>История издания, наука 1948–1966, что было потом, художественные книги Лема рядом с «Суммой» и советское послесловие 1968 года.</dd>
+    </dl>
+  </section>
+
+  <section id="tech" class="doc-sec">
+    <h2>Как устроено</h2>
+    <ul class="doc-list plain">
+      <li>Статический сайт на GitHub Pages: одна страница, ванильный JavaScript, без сборки. Весь контент в одном файле <code>data.json</code>.</li>
+      <li>Картинки скачивает GitHub Actions (<code>tools/fetch_images.py</code>) из Википедии и кладёт в репозиторий: превью в ч/б, по нажатию — оригинал.</li>
+      <li>Монохромный дизайн и шесть тем, включая тёплую сепию; телефон — основной сценарий.</li>
+      <li>Поиск по всему сайту: разделы, понятия, люди, прогнозы, цитаты.</li>
+    </ul>
+  </section>
+
+  <section id="eden" class="doc-sec">
+    <h2>Родство с «Эдемом»</h2>
+    <p>Дизайн и подход взяты у <a href="https://samvelkoch.github.io/eastofeden/">дневника чтения «К востоку от Эдема»</a>, где спутник рос по главам вместе с чтением и строго без спойлеров. Принципы того проекта описаны на его странице <a href="https://samvelkoch.github.io/eastofeden/method.html">«Как это сделано»</a>. Здесь те же правила, кроме границы чтения: для книги-рассуждения важнее видеть её целиком.</p>
+  </section>
+</main>
+<footer class="foot doc-foot"><div class="wrap"><a href="./">← Вернуться к спутнику</a> · <a href="https://github.com/samvelkoch/summa-technologiae">Код на GitHub</a></div></footer>
+<script src="theme.js?v=1"></script>
+</body>
+</html>
