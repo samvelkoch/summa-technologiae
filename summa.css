@@ -172,3 +172,7 @@ html,body{overflow-x:clip}
 .rt-it.nb-t{border:2px dashed var(--muted)}
 .rt.has .rt-it:not(.sel):not(.nb):not(.nb-t){opacity:.45}
 .rt-det .idea-card{margin:4px 0 6px}
+/* чипы переносятся, без горизонтальной прокрутки */
+.chips{flex-wrap:wrap;overflow:visible}
+.chips .chip{white-space:normal;text-align:left}
+@media (max-width:640px){.chips{gap:6px}.chips .chip{font-size:.86rem;min-height:36px;padding:6px 12px}}
