@@ -17,7 +17,7 @@ function start(D){
 
   function secLabel(s){ return s.ch===0?'Предисловие':s.ch===9?'Заключение':'Гл. '+s.ch+(s.id.length>1&&/[a-z]$/.test(s.id)?' ('+s.id.slice(-1)+')':''); }
   function secShort(s){ return s.ch===0||s.ch===9?s.title:s.ch+(/[a-z]$/.test(s.id)?s.id.slice(-1):''); }
-  function secLink(id,full){ var s=SID[id]; if(!s) return el('span'); var a=link('#s-'+id,full?secLabel(s)+' · '+s.title:secShort(s),'chl'); a.title=s.title; return a; }
+  function secLink(id,full){ var s=SID[id]; if(!s) return el('span'); var a=link('#s-'+id,full?(s.ch===0||s.ch===9?s.title:secLabel(s)+' · '+s.title):secShort(s),'chl'); a.title=s.title; return a; }
   function secLinks(ids,box){ (ids||[]).forEach(function(id){ box.appendChild(secLink(id)); }); return box; }
   function kind(k){ return el('span','kind '+(k==='fact'?'fact':'reading'),k==='fact'?'Факт':'Трактовка'); }
 

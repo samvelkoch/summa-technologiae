@@ -88,3 +88,9 @@ a.cp-cell.wide{grid-column:span 3;font-size:.8rem;text-align:center;line-height:
 #idea-svg .in-t{font-size:18px}
 @media (min-width:820px){#idea-svg{max-height:720px}#idea-svg .in-t{font-size:15px}}
 .idea-card h4{font:700 1.4rem/1.2 var(--f-display);text-transform:none;letter-spacing:0;color:var(--ink)}
+/* без горизонтальной прокрутки на телефоне */
+figure.q{margin:0;min-width:0}
+.quotes>*{min-width:0}
+.chl{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.q blockquote,.qc{overflow-wrap:break-word}
+html,body{overflow-x:clip}
