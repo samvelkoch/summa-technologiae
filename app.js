@@ -252,7 +252,7 @@ function start(D){
     SEC.forEach(function(s){ IDX.push({t:s.title,s:secLabel(s),h:'#s-'+s.id,x:(s.title+' '+s.thesis+' '+s.summary.join(' ')).toLowerCase()}); });
     D.terms.forEach(function(t){ IDX.push({t:t.name,s:'Понятие',h:'#t-'+t.id,x:(t.name+' '+t.def).toLowerCase(),w:2}); });
     D.people.forEach(function(p){ IDX.push({t:p.name,s:'Человек',h:'#p-'+p.id,x:(p.name+' '+p.who+' '+p.inbook).toLowerCase(),w:2}); });
-    D.forecasts.forEach(function(f){ IDX.push({t:f.title,s:'Прогноз',h:'#f-'+f.id,x:(f.title+' '+f.lem+' '+f.now).toLowerCase()}); });
+    D.forecasts.forEach(function(f){ IDX.push({t:f.title,s:'Прогноз',h:'#f-'+f.id,x:(f.title+' '+f.lem+' '+f.now+' '+(f.q?f.q.t:'')).toLowerCase()}); });
     D.quotes.forEach(function(x){ IDX.push({t:'«'+x.text.slice(0,70)+'…»',s:'Цитата · '+secLabel(SID[x.sec]),h:'#s-'+x.sec,x:x.text.toLowerCase()}); });
     function close(){ res.hidden=true; }
     q.addEventListener('input',function(){ var v=q.value.trim().toLowerCase(); res.textContent=''; if(v.length<2){ close(); return; }
