@@ -142,3 +142,33 @@ html,body{overflow-x:clip}
 .idea-chips.fo-all .chip{width:auto}
 #idea-svg{max-width:600px;margin:0 auto}
 @media (min-width:820px){.idea-chips.fo-all{flex-wrap:wrap;overflow:visible}}
+
+/* карта идей: маршрут */
+.imode{margin:0 0 10px}
+.mini{display:inline-flex;gap:3px;flex:none}
+.mini .dot{width:10px;height:10px;border-width:1.5px}
+.rt{position:relative;padding-left:44px}
+.rt-svg{position:absolute;left:0;top:0;width:44px;height:100%;overflow:visible;pointer-events:none}
+.rt-svg .spine{stroke:var(--rule);stroke-width:2}
+.rt-svg path{fill:none;stroke:var(--ink);stroke-width:1.8}
+.rt-svg path.t{stroke-dasharray:6 4;stroke:var(--muted)}
+.rt-svg circle{fill:var(--bg);stroke:var(--ink);stroke-width:1.5}
+.rt-svg circle.on{fill:var(--ink)}
+.rt-step{position:relative;padding:4px 0 18px}
+.rt-step .num{position:absolute;left:-44px;top:2px;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);font:600 .85rem/30px var(--f-mono);text-align:center;z-index:2}
+.rt-step .num.z{font-size:.62rem}
+.rt-step p.t{font:500 1.08rem/1.35 var(--f-display);margin:4px 0 8px}
+.rt-step p.t a{color:var(--ink);text-decoration:none}
+.rt-ideas{display:flex;flex-direction:column;gap:6px}
+.rt-it{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 12px;border:1px solid var(--rule);border-radius:12px;background:var(--surface);color:var(--ink);font:500 .95rem/1.25 var(--f-body);text-align:left;cursor:pointer;width:100%}
+.rt-it .rt-n{min-width:0}
+.rt-it .g{margin-left:auto;font:500 .66rem/1.2 var(--f-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);text-align:right;max-width:7.5em}
+.rt-it.sel{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.rt-it.sel .g{color:var(--bg);opacity:.7}
+.rt-it.sel .dot{border-color:var(--bg)}
+.rt-it.sel .d-yes{background:var(--bg)}
+.rt-it.sel .d-part{background:linear-gradient(90deg,var(--bg) 50%,transparent 50%)}
+.rt-it.nb{border:2px solid var(--ink)}
+.rt-it.nb-t{border:2px dashed var(--muted)}
+.rt.has .rt-it:not(.sel):not(.nb):not(.nb-t){opacity:.45}
+.rt-det .idea-card{margin:4px 0 6px}
