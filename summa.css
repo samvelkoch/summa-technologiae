@@ -94,3 +94,26 @@ figure.q{margin:0;min-width:0}
 .chl{max-width:100%;white-space:normal;overflow-wrap:anywhere}
 .q blockquote,.qc{overflow-wrap:break-word}
 html,body{overflow-x:clip}
+
+/* прогнозы: цитата и табло идей */
+.fq{margin:6px 0 0;padding:8px 0 8px 12px;border-left:2px solid var(--ink);display:flex;flex-direction:column;gap:4px}
+.fq p:first-child{font-family:var(--f-display);font-style:italic;font-size:1rem;overflow-wrap:break-word}
+.fboard{margin:0 0 14px;padding:10px 14px}
+.fboard summary{cursor:pointer;font:600 .85rem/1.4 var(--f-mono);text-transform:uppercase;letter-spacing:.05em}
+.fb-row{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:4px 12px;align-items:center;padding:6px 0;border-bottom:1px solid var(--rule)}
+.fb-i{color:var(--ink);font-size:.95rem}
+.fb-g{display:flex;flex-wrap:wrap;gap:2px}
+.fb-d{display:inline-flex;align-items:center;justify-content:center;min-width:30px;min-height:30px;font-size:1.15rem;line-height:1;color:var(--ink);text-decoration:none;border-radius:6px}
+.fb-d:hover,.fb-d:focus-visible{background:var(--rule)}
+.fb-d.st-no{color:var(--muted)}
+.fb-lg{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:.85rem}
+.block-sub{margin-top:22px}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid var(--ink);box-sizing:border-box;vertical-align:-1px;flex:none}
+.d-yes{background:var(--ink)}
+.d-part{background:linear-gradient(90deg,var(--ink) 50%,transparent 50%)}
+.d-open{border-style:dashed}
+.d-no{border-color:var(--muted);background:linear-gradient(45deg,transparent 44%,var(--muted) 44% 56%,transparent 56%)}
+.fb-d .dot{width:18px;height:18px}
+.fi-list{display:flex;flex-direction:column;gap:6px}
+.fi{display:flex;gap:8px;align-items:center}
+.fi .dot{margin-top:1px}

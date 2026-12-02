@@ -13,6 +13,14 @@ function start(D){
   D.terms.forEach(function(t){ TID[t.id]=t; });
   D.people.forEach(function(p){ PID[p.id]=p; });
   D.forecasts.forEach(function(f){ FID[f.id]=f; });
+  var IDEA={}; D.ideas.nodes.forEach(function(n){ IDEA[n.id]=n; });
+  var PICK=function(){};
+  function dot(k){ return el('i','dot d-'+k); }
+  function foreBoard(box,onPick){ var order={yes:0,part:1,open:2,no:3}; var groups=Object.keys(D.ideas.groups);
+    groups.forEach(function(g){ D.ideas.nodes.filter(function(n){ return n.g===g; }).forEach(function(n){ var fs=D.forecasts.filter(function(f){ return f.idea===n.id; }).sort(function(a,b){ return order[a.status]-order[b.status]; }); if(!fs.length) return;
+      var row=el('div','fb-row'); var nm=link('#i-'+n.id,n.name,'fb-i'); row.appendChild(nm); var gl=el('div','fb-g');
+      fs.forEach(function(f){ var a=link('#f-'+f.id,'','fb-d'); a.appendChild(dot(f.status)); a.title=f.title+' — '+ST[f.status]; a.setAttribute('aria-label',f.title+', '+ST[f.status]); if(onPick) a.onclick=function(e){ onPick(e,f); }; gl.appendChild(a); }); row.appendChild(gl); box.appendChild(row); }); });
+    var lg=el('p','fb-lg muted'); Object.keys(ST).forEach(function(k){ var sp=el('span'); sp.appendChild(dot(k)); sp.appendChild(document.createTextNode(' '+ST[k])); lg.appendChild(sp); }); box.appendChild(lg); }
   var ST={yes:'сбылось',part:'отчасти',open:'пока нет',no:'не сбылось'};
 
   function secLabel(s){ return s.ch===0?'Предисловие':s.ch===9?'Заключение':'Гл. '+s.ch+(s.id.length>1&&/[a-z]$/.test(s.id)?' ('+s.id.slice(-1)+')':''); }
@@ -85,9 +93,12 @@ function start(D){
     var c=el('article','card fcard st-'+f.status); c.id='f-'+f.id;
     var top=el('div','ftop'); top.appendChild(el('span','fst',ST[f.status])); secLinks(f.secs,top); c.appendChild(top);
     c.appendChild(el('h3',null,f.title));
-    var l=el('div','fl'); l.appendChild(el('p','who','Лем, 1964')); l.appendChild(el('p',null,f.lem)); c.appendChild(l);
+    var l=el('div','fl'); l.appendChild(el('p','who','Лем, 1964')); l.appendChild(el('p',null,f.lem));
+    if(f.q){ var bq=el('blockquote','fq'); bq.appendChild(el('p',null,'«'+f.q.t+'»')); var cs=el('p','qc'); cs.appendChild(secLink(f.q.sec)); bq.appendChild(cs); l.appendChild(bq); }
+    c.appendChild(l);
     var n=el('div','fn'); var h=el('p','who','Сегодня '); h.appendChild(kind('fact')); n.appendChild(h); n.appendChild(el('p',null,f.now)); c.appendChild(n);
     if(f.reading){ var r=el('div','fr'); var h2=el('p','who',''); h2.appendChild(kind('reading')); r.appendChild(h2); r.appendChild(el('p',null,f.reading)); c.appendChild(r); }
+    if(f.idea&&IDEA[f.idea]){ var ip=el('p','rel'); ip.appendChild(el('span','muted','Из идеи: ')); var ia=link('#i-'+f.idea,IDEA[f.idea].name); ip.appendChild(ia); c.appendChild(ip); }
     linkify(c); return c;
   }
   function worldRow(x){
@@ -165,6 +176,7 @@ function start(D){
   /* ---------- ПРОГНОЗЫ ---------- */
   (function(){
     var list=$('f-list'), chips=$('f-chips'), cards=[];
+    foreBoard($('f-board'));
     var order={yes:0,part:1,open:2,no:3};
     D.forecasts.slice().sort(function(a,b){ return order[a.status]-order[b.status]; }).forEach(function(f){ var c=foreCard(f); cards.push([f,c]); list.appendChild(c); });
     [['all','Все']].concat(Object.keys(ST).map(function(k){ return [k,ST[k]]; })).forEach(function(x){
@@ -229,8 +241,9 @@ function start(D){
       var tl=el('p','rel'); tl.appendChild(el('span','muted','Понятия: ')); n.terms.forEach(function(t,i){ if(i) tl.appendChild(document.createTextNode(' · ')); tl.appendChild(link('#t-'+t,TID[t].name)); }); c.appendChild(tl);
       var rs=nb(id); ['+','-'].forEach(function(k){ var xs=rs.filter(function(x){ return x[1]===k; }); if(!xs.length) return; var r=el('p','rel'); r.appendChild(el('span','muted',k==='+'?'Усиливает: ':'Спорит с: '));
         xs.forEach(function(x,i){ if(i) r.appendChild(document.createTextNode(' · ')); var a=link('#ideas',NI[x[0]].name); a.onclick=function(e){ e.preventDefault(); pick(x[0]); }; r.appendChild(a); }); c.appendChild(r); });
+      var fs=D.forecasts.filter(function(f){ return f.idea===id; }); if(fs.length){ var fr=el('div','rel fi-list'); fr.appendChild(el('span','muted','Прогнозы:')); fs.forEach(function(f){ var a=link('#f-'+f.id,'','fi'); a.appendChild(dot(f.status)); a.appendChild(el('span',null,f.title+' — '+ST[f.status])); fr.appendChild(a); }); c.appendChild(fr); }
       var sl=el('div','secl'); sl.appendChild(el('span','muted','Где в книге: ')); secLinks(n.secs,sl); c.appendChild(sl); det.appendChild(c); }
-    pick('infocrisis');
+    PICK=pick; pick('infocrisis'); foreBoard($('i-board'));
   })();
 
   /* ---------- ПОИСК ---------- */
@@ -264,7 +277,8 @@ function start(D){
     var h=(location.hash||'').slice(1), m;
     if((m=h.match(/^s-([\w-]+)$/))&&SID[m[1]]){ renderSec(SID[m[1]]); show('sec'); return; }
     if((m=h.match(/^t-(\w+)$/))&&TID[m[1]]){ $('t-q').value=''; $('t-q').dispatchEvent(new Event('input')); show('terms','t-'+m[1]); return; }
-    if((m=h.match(/^f-(\w+)$/))&&FID[m[1]]){ show('forecast','f-'+m[1]); return; }
+    if((m=h.match(/^f-(\w+)$/))&&FID[m[1]]){ var c0=$('f-chips').firstChild; if(c0&&c0.getAttribute('aria-pressed')!=='true') c0.click(); show('forecast','f-'+m[1]); return; }
+    if((m=h.match(/^i-(\w+)$/))&&IDEA[m[1]]){ PICK(m[1]); show('ideas','idea-detail'); return; }
     if((m=h.match(/^p-(\w+)$/))&&PID[m[1]]){ show('people','p-'+m[1]); return; }
     if((m=h.match(/^ch-(\d)$/))){ show('book','ch-'+m[1]); return; }
     if(h==='sec'){ renderSec(curSec); show('sec'); return; }
