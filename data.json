@@ -4351,8 +4351,8 @@
       "4e"
      ],
      "img": {
-      "wiki": "en:History of the transistor",
-      "cap": "Копия первого транзистора.",
+      "wiki": "en:Transistor",
+      "cap": "Транзисторы.",
       "credit": "Википедия"
      }
     },
@@ -4426,8 +4426,8 @@
       "4c"
      ],
      "img": {
-      "wiki": "en:MESM",
-      "cap": "МЭСМ в Киеве.",
+      "wiki": "en:Sergey Lebedev (scientist)",
+      "cap": "Сергей Лебедев.",
       "credit": "Википедия"
      }
     },
@@ -4527,8 +4527,8 @@
       "8i"
      ],
      "img": {
-      "wiki": "en:Joseph Murray",
-      "cap": "Джозеф Мюррей.",
+      "wiki": "en:Kidney transplantation",
+      "cap": "Пересадка почки.",
       "credit": "Википедия"
      }
     },
@@ -4541,8 +4541,8 @@
       "4o"
      ],
      "img": {
-      "wiki": "en:Dartmouth workshop",
-      "cap": "Участники Дартмутского семинара.",
+      "wiki": "en:John McCarthy (computer scientist)",
+      "cap": "Джон Маккарти, автор термина «искусственный интеллект».",
       "credit": "Википедия"
      }
     },
@@ -4640,8 +4640,8 @@
       "4e"
      ],
      "img": {
-      "wiki": "en:Invention of the integrated circuit",
-      "cap": "Первая интегральная схема Килби.",
+      "wiki": "en:Jack Kilby",
+      "cap": "Джек Килби.",
       "credit": "Википедия"
      }
     },
@@ -4671,7 +4671,7 @@
       "8j"
      ],
      "img": {
-      "wiki": "en:There's Plenty of Room at the Bottom",
+      "wiki": "en:Richard Feynman",
       "cap": "Ричард Фейнман.",
       "credit": "Википедия"
      }
@@ -4831,8 +4831,8 @@
       "6b"
      ],
      "img": {
-      "wiki": "en:Sketchpad",
-      "cap": "Sketchpad на компьютере TX-2.",
+      "wiki": "en:Ivan Sutherland",
+      "cap": "Иван Сазерленд.",
       "credit": "Википедия"
      }
     },
@@ -5129,7 +5129,7 @@
       "8i"
      ],
      "img": {
-      "wiki": "en:Dolly (sheep)",
+      "wiki": "ru:Долли (овца)",
       "cap": "Долли.",
       "credit": "Википедия"
      }
@@ -5177,12 +5177,7 @@
      "secs": [
       "4b",
       "6b"
-     ],
-     "img": {
-      "wiki": "en:The Matrix",
-      "cap": "«Матрица».",
-      "credit": "Википедия"
-     }
+     ]
     },
     {
      "when": "2001",
@@ -5193,8 +5188,8 @@
       "6f"
      ],
      "img": {
-      "wiki": "en:Lindbergh operation",
-      "cap": "Хирургический робот.",
+      "wiki": "en:Da Vinci Surgical System",
+      "cap": "Хирургический робот da Vinci.",
       "credit": "Википедия"
      }
     },
@@ -5274,8 +5269,8 @@
       "8c"
      ],
      "img": {
-      "wiki": "en:Mycoplasma laboratorium",
-      "cap": "Колонии бактерий с синтетическим геномом.",
+      "wiki": "en:J. Craig Venter",
+      "cap": "Крейг Вентер.",
       "credit": "Википедия"
      }
     },
@@ -5306,8 +5301,8 @@
       "4o"
      ],
      "img": {
-      "wiki": "en:AlphaGo",
-      "cap": "Партия AlphaGo — Ли Седоль.",
+      "wiki": "en:Lee Sedol",
+      "cap": "Ли Седоль.",
       "credit": "Википедия"
      }
     },
