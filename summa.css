@@ -117,3 +117,28 @@ html,body{overflow-x:clip}
 .fi-list{display:flex;flex-direction:column;gap:6px}
 .fi{display:flex;gap:8px;align-items:center}
 .fi .dot{margin-top:1px}
+
+/* карта идей: фокус */
+.fo-all{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none;flex-wrap:nowrap}
+.fo-all::-webkit-scrollbar{display:none}
+.fo-all .chip{font-size:.88rem;min-height:36px;padding:6px 12px}
+.fo-stage{background:var(--surface);border:1px solid var(--rule);border-radius:14px;padding:10px 8px 10px}
+#idea-svg{display:block;width:100%;height:auto;max-height:520px}
+#idea-svg .fo-ring{fill:none;stroke:var(--rule)}
+#idea-svg .fo-ln{stroke:var(--ink);stroke-width:1.6}
+#idea-svg .fo-ln.t{stroke:var(--muted);stroke-dasharray:5 4}
+#idea-svg .fo-dot{fill:var(--surface);stroke:var(--ink);stroke-width:2}
+#idea-svg .fo-dot.t{stroke:var(--muted);stroke-dasharray:3 2}
+#idea-svg .fo-t{font:500 18px var(--f-body);fill:var(--ink)}
+#idea-svg .fo-t.t{fill:var(--muted)}
+#idea-svg .fo-cbg{fill:var(--ink)}
+#idea-svg .fo-ct{font:700 22px var(--f-display);fill:var(--bg)}
+#idea-svg .fo-nb{cursor:pointer;outline:none}
+#idea-svg .fo-nb:hover .fo-dot,#idea-svg .fo-nb:focus-visible .fo-dot{fill:var(--ink)}
+.fo-crumbs{display:flex;gap:4px;flex-wrap:wrap;align-items:center;font-size:.85rem;color:var(--muted);margin:2px 6px 6px;min-height:0}
+.fo-crumbs:empty{display:none}
+.fo-crumbs button{border:0;background:none;color:var(--ink);text-decoration:underline;padding:2px;cursor:pointer;font:inherit}
+.idea-chips.fo-all{flex-direction:row;margin-top:0}
+.idea-chips.fo-all .chip{width:auto}
+#idea-svg{max-width:600px;margin:0 auto}
+@media (min-width:820px){.idea-chips.fo-all{flex-wrap:wrap;overflow:visible}}

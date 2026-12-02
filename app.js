@@ -213,37 +213,40 @@ function start(D){
     var sv=LS.get('sum-wsec'); showW(P[sv]?sv:D.world[0].id);
   })();
 
-  /* ---------- КАРТА ИДЕЙ ---------- */
+  /* ---------- КАРТА ИДЕЙ: фокус ---------- */
   (function(){
-    var I=D.ideas, svg=$('idea-svg'), det=$('idea-detail'), chips=$('idea-chips'), NS='http://www.w3.org/2000/svg';
+    var I=D.ideas, svg=$('idea-svg'), det=$('idea-detail'), all=$('idea-chips'), crumbs=$('idea-crumbs'), NS='http://www.w3.org/2000/svg', NI={}, hist=[], cur=null;
     $('idea-lead').textContent=I.lead;
     function S(t,at){ var n=document.createElementNS(NS,t); for(var k in at) n.setAttribute(k,at[k]); return n; }
-    var groups=Object.keys(I.groups), nodes=[], NI={}; groups.forEach(function(g){ I.nodes.forEach(function(n){ if(n.g===g){ nodes.push(n); NI[n.id]=n; } }); });
-    var half=Math.ceil(nodes.length/2), XL=150, XR=262, cx=206;
-    nodes.forEach(function(n,i){ var right=i<half, k=right?i:nodes.length-1-i, cnt=right?half:nodes.length-half; n.right=right; n.x=right?XR:XL; n.y=26+k*(372/Math.max(cnt-1,1)); });
-    var eg=S('g',{}), ng=S('g',{}); svg.appendChild(eg); svg.appendChild(ng); var eEls=[], nEls={}, cur=null;
-    I.edges.forEach(function(e){ var A=NI[e[0]], B=NI[e[1]]; var qx=A.right===B.right?(A.right?XR-40-Math.abs(A.y-B.y)*0.25:XL+40+Math.abs(A.y-B.y)*0.25):cx, qy=(A.y+B.y)/2;
-      var p=S('path',{d:'M'+A.x.toFixed(1)+' '+A.y.toFixed(1)+' Q'+qx.toFixed(1)+' '+qy.toFixed(1)+' '+B.x.toFixed(1)+' '+B.y.toFixed(1),'class':'ie'+(e[2]==='-'?' ie-t':'')}); eg.appendChild(p); eEls.push([e,p]); });
-    nodes.forEach(function(n){ var g=S('g',{'class':'in',tabindex:'0',role:'button','aria-label':n.name});
-      g.appendChild(S('circle',{cx:n.x,cy:n.y,r:16,'class':'in-hit'})); g.appendChild(S('circle',{cx:n.x,cy:n.y,r:6,'class':'in-dot'}));
-      var right=n.right, tx=S('text',{x:(n.x+(right?10:-10)).toFixed(1),y:(n.y+4).toFixed(1),'text-anchor':right?'start':'end','class':'in-t'}); tx.textContent=n.name; g.appendChild(tx);
-      g.addEventListener('click',function(){ pick(cur===n.id?null:n.id); }); g.addEventListener('keydown',function(ev){ if(ev.key==='Enter'||ev.key===' '){ ev.preventDefault(); pick(n.id); } });
-      ng.appendChild(g); nEls[n.id]=g; });
-    svg.setAttribute('viewBox','-58 0 546 424');
-    nodes.forEach(function(n){ var b=el('button','chip',n.name); b.type='button'; b.dataset.id=n.id; b.onclick=function(){ pick(n.id); }; chips.appendChild(b); });
+    I.nodes.forEach(function(n){ NI[n.id]=n; });
     function nb(id){ var out=[]; I.edges.forEach(function(e){ if(e[0]===id) out.push([e[1],e[2]]); else if(e[1]===id) out.push([e[0],e[2]]); }); return out; }
-    function pick(id){ cur=id; var ns=id?nb(id).map(function(x){ return x[0]; }):[];
-      Object.keys(nEls).forEach(function(k){ nEls[k].classList.toggle('sel',k===id); nEls[k].classList.toggle('dim',!!id&&k!==id&&ns.indexOf(k)<0); });
-      eEls.forEach(function(x){ var on=id&&(x[0][0]===id||x[0][1]===id); x[1].classList.toggle('on',!!on); x[1].classList.toggle('dim',!!id&&!on); });
-      Array.prototype.forEach.call(chips.children,function(b){ b.setAttribute('aria-pressed',b.dataset.id===id?'true':'false'); });
-      det.textContent=''; if(!id) return; var n=NI[id]; var c=el('div','card idea-card');
-      var gp=el('p','eyebrow',I.groups[n.g]); c.appendChild(gp); c.appendChild(el('h4',null,n.name)); c.appendChild(el('p',null,n.short));
+    function words(s,max){ var L=[], c=''; s.split(' ').forEach(function(x){ if((c+' '+x).trim().length>max&&c){ L.push(c); c=x; } else c=(c+' '+x).trim(); }); if(c) L.push(c); return L; }
+    Object.keys(I.groups).forEach(function(g){ I.nodes.filter(function(n){ return n.g===g; }).forEach(function(n){ var b=el('button','chip',n.name); b.type='button'; b.dataset.id=n.id; b.onclick=function(){ pick(n.id); }; all.appendChild(b); }); });
+    function draw(id){ svg.textContent=''; var cx=180, cy=180, R=118, rs=nb(id), k=rs.length;
+      svg.appendChild(S('circle',{cx:cx,cy:cy,r:R,'class':'fo-ring'}));
+      rs.forEach(function(x,i){ var t=x[1]==='-', a=-Math.PI/2+i*2*Math.PI/k, x1=cx+R*Math.cos(a), y1=cy+R*Math.sin(a);
+        svg.appendChild(S('line',{x1:cx,y1:cy,x2:x1.toFixed(1),y2:y1.toFixed(1),'class':'fo-ln'+(t?' t':'')}));
+        var g=S('g',{'class':'fo-nb',tabindex:'0',role:'button','aria-label':NI[x[0]].name+(t?' (спорит)':' (усиливает)')});
+        g.appendChild(S('circle',{cx:x1.toFixed(1),cy:y1.toFixed(1),r:22,fill:'transparent'})); g.appendChild(S('circle',{cx:x1.toFixed(1),cy:y1.toFixed(1),r:7,'class':'fo-dot'+(t?' t':'')}));
+        var c=Math.cos(a), sn=Math.sin(a), mid=Math.abs(c)<.3, anchor=mid?'middle':(c>0?'start':'end'), lx=x1+(mid?0:(c>0?12:-12)), L=words(NI[x[0]].name,11);
+        var ly=y1+(mid?(sn>0?30:-14-(L.length-1)*20):6-(L.length-1)*10);
+        L.forEach(function(tt,j){ var tx=S('text',{x:lx.toFixed(1),y:(ly+j*20).toFixed(1),'text-anchor':anchor,'class':'fo-t'+(t?' t':'')}); tx.textContent=tt; g.appendChild(tx); });
+        g.addEventListener('click',function(){ pick(x[0]); }); g.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); pick(x[0]); } }); svg.appendChild(g); });
+      var L=words(NI[id].name,12), w=Math.max.apply(null,L.map(function(t){ return t.length; }))*11.5+30, h=L.length*25+18;
+      svg.appendChild(S('rect',{x:cx-w/2,y:cy-h/2,width:w,height:h,rx:12,'class':'fo-cbg'}));
+      L.forEach(function(t,j){ var tx=S('text',{x:cx,y:cy-h/2+30+j*25,'text-anchor':'middle','class':'fo-ct'}); tx.textContent=t; svg.appendChild(tx); });
+      crumbs.textContent=''; if(hist.length>1){ crumbs.appendChild(document.createTextNode('Путь: ')); hist.forEach(function(hh,i){ if(i) crumbs.appendChild(document.createTextNode(' → ')); var b=el('button',null,NI[hh].name); b.type='button'; b.onclick=function(){ hist=hist.slice(0,i); pick(hh); }; crumbs.appendChild(b); }); } }
+    function pick(id){ cur=id; if(hist[hist.length-1]!==id) hist.push(id); if(hist.length>5) hist.shift(); draw(id);
+      Array.prototype.forEach.call(all.children,function(b){ var on=b.dataset.id===id; b.setAttribute('aria-pressed',on?'true':'false'); if(on&&all.scrollWidth>all.clientWidth) all.scrollLeft=b.offsetLeft-(all.clientWidth-b.offsetWidth)/2; });
+      det.textContent=''; var n=NI[id]; var c=el('div','card idea-card');
+      c.appendChild(el('p','eyebrow',I.groups[n.g])); c.appendChild(el('h4',null,n.name)); c.appendChild(el('p',null,n.short));
       var tl=el('p','rel'); tl.appendChild(el('span','muted','Понятия: ')); n.terms.forEach(function(t,i){ if(i) tl.appendChild(document.createTextNode(' · ')); tl.appendChild(link('#t-'+t,TID[t].name)); }); c.appendChild(tl);
       var rs=nb(id); ['+','-'].forEach(function(k){ var xs=rs.filter(function(x){ return x[1]===k; }); if(!xs.length) return; var r=el('p','rel'); r.appendChild(el('span','muted',k==='+'?'Усиливает: ':'Спорит с: '));
-        xs.forEach(function(x,i){ if(i) r.appendChild(document.createTextNode(' · ')); var a=link('#ideas',NI[x[0]].name); a.onclick=function(e){ e.preventDefault(); pick(x[0]); }; r.appendChild(a); }); c.appendChild(r); });
+        xs.forEach(function(x,i){ if(i) r.appendChild(document.createTextNode(' · ')); var a=link('#i-'+x[0],NI[x[0]].name); a.onclick=function(e){ e.preventDefault(); pick(x[0]); }; r.appendChild(a); }); c.appendChild(r); });
       var fs=D.forecasts.filter(function(f){ return f.idea===id; }); if(fs.length){ var fr=el('div','rel fi-list'); fr.appendChild(el('span','muted','Прогнозы:')); fs.forEach(function(f){ var a=link('#f-'+f.id,'','fi'); a.appendChild(dot(f.status)); a.appendChild(el('span',null,f.title+' — '+ST[f.status])); fr.appendChild(a); }); c.appendChild(fr); }
       var sl=el('div','secl'); sl.appendChild(el('span','muted','Где в книге: ')); secLinks(n.secs,sl); c.appendChild(sl); det.appendChild(c); }
-    PICK=pick; pick('infocrisis'); foreBoard($('i-board'));
+    var best=I.nodes.slice().sort(function(a,b){ return nb(b.id).length-nb(a.id).length; })[0].id;
+    PICK=pick; pick(best); foreBoard($('i-board'));
   })();
 
   /* ---------- ПОИСК ---------- */
@@ -278,7 +281,7 @@ function start(D){
     if((m=h.match(/^s-([\w-]+)$/))&&SID[m[1]]){ renderSec(SID[m[1]]); show('sec'); return; }
     if((m=h.match(/^t-(\w+)$/))&&TID[m[1]]){ $('t-q').value=''; $('t-q').dispatchEvent(new Event('input')); show('terms','t-'+m[1]); return; }
     if((m=h.match(/^f-(\w+)$/))&&FID[m[1]]){ var c0=$('f-chips').firstChild; if(c0&&c0.getAttribute('aria-pressed')!=='true') c0.click(); show('forecast','f-'+m[1]); return; }
-    if((m=h.match(/^i-(\w+)$/))&&IDEA[m[1]]){ PICK(m[1]); show('ideas','idea-detail'); return; }
+    if((m=h.match(/^i-(\w+)$/))&&IDEA[m[1]]){ PICK(m[1]); show('ideas','idea-chips'); return; }
     if((m=h.match(/^p-(\w+)$/))&&PID[m[1]]){ show('people','p-'+m[1]); return; }
     if((m=h.match(/^ch-(\d)$/))){ show('book','ch-'+m[1]); return; }
     if(h==='sec'){ renderSec(curSec); show('sec'); return; }

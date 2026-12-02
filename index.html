@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;1,500&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="style.css?v=1">
-<link rel="stylesheet" href="summa.css?v=4">
+<link rel="stylesheet" href="summa.css?v=5">
 </head>
 <body>
 <header class="top">
@@ -108,13 +108,14 @@
     <div class="wrap">
       <div class="block">
         <header><h2>Карта идей</h2><p class="lead" id="idea-lead"></p></header>
-        <div class="idea-wrap">
-          <svg id="idea-svg" viewBox="0 0 400 400" role="img" aria-label="Граф идей книги"></svg>
-          <div class="legend idea-legend"><span class="lg-l">усиливают</span><span class="lg-t">спорят</span></div>
+        <div class="idea-chips fo-all" id="idea-chips" role="group" aria-label="Все идеи"></div>
+        <div class="idea-wrap fo-stage">
+          <svg id="idea-svg" viewBox="-90 -10 540 380" role="img" aria-label="Выбранная идея и её связи"></svg>
+          <div class="fo-crumbs" id="idea-crumbs"></div>
+          <div class="legend idea-legend"><span class="lg-l">усиливает</span><span class="lg-t">спорит</span></div>
         </div>
         <div id="idea-detail" aria-live="polite"></div>
         <div class="block-sub"><h3 class="pg-h">Идеи и прогнозы</h3><p class="muted">Каждый кружок — прогноз, выросший из идеи. Нажми, чтобы открыть.</p><div id="i-board" class="fboard-in"></div></div>
-        <div class="idea-chips" id="idea-chips" role="group" aria-label="Все идеи"></div>
       </div>
     </div>
   </section>
@@ -155,6 +156,6 @@
 <footer class="foot"><div class="wrap"><a href="method.html">Как это сделано?</a> · <a href="https://github.com/samvelkoch/summa-technologiae">Код на GitHub</a></div></footer>
 
 <script src="theme.js?v=1"></script>
-<script src="app.js?v=4" defer></script>
+<script src="app.js?v=5" defer></script>
 </body>
 </html>
