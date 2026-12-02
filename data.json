@@ -4336,7 +4336,10 @@
      "img": {
       "wiki": "en:ENIAC",
       "cap": "ENIAC в Пенсильванском университете.",
-      "credit": "Википедия"
+      "credit": "Википедия",
+      "page": "https://en.wikipedia.org/wiki/ENIAC",
+      "src": "img/w/555c202c0e51.jpg",
+      "full": "img/w/full/555c202c0e51.jpg"
      }
     },
     {
@@ -4382,7 +4385,10 @@
      "img": {
       "wiki": "en:Claude Shannon",
       "cap": "Клод Шеннон.",
-      "credit": "Википедия"
+      "credit": "Википедия",
+      "page": "https://en.wikipedia.org/wiki/Claude_Shannon",
+      "src": "img/w/66b7f99d8473.jpg",
+      "full": "img/w/full/66b7f99d8473.jpg"
      }
     },
     {
@@ -4437,7 +4443,10 @@
      "img": {
       "wiki": "en:UNIVAC I",
       "cap": "UNIVAC I.",
-      "credit": "Википедия"
+      "credit": "Википедия",
+      "page": "https://en.wikipedia.org/wiki/UNIVAC_I",
+      "src": "img/w/7fee50e0ebb1.jpg",
+      "full": "img/w/full/7fee50e0ebb1.jpg"
      }
     },
     {
@@ -4451,7 +4460,10 @@
      "img": {
       "wiki": "en:Ivy Mike",
       "cap": "Взрыв «Айви Майк».",
-      "credit": "Википедия"
+      "credit": "Википедия",
+      "page": "https://en.wikipedia.org/wiki/Ivy_Mike",
+      "src": "img/w/cece3dbb881b.jpg",
+      "full": "img/w/full/cece3dbb881b.jpg"
      }
     },
     {
@@ -4466,7 +4478,10 @@
      "img": {
       "wiki": "en:Nucleic acid double helix",
       "cap": "Модель двойной спирали ДНК.",
-      "credit": "Википедия"
+      "credit": "Википедия",
+      "page": "https://en.wikipedia.org/wiki/Nucleic_acid_double_helix",
+      "src": "img/w/f12b11795bee.jpg",
+      "full": "img/w/full/f12b11795bee.jpg"
      }
     },
     {
@@ -4497,7 +4512,10 @@
      "img": {
       "wiki": "en:Obninsk Nuclear Power Plant",
       "cap": "Обнинская АЭС.",
-      "credit": "Википедия"
+      "credit": "Википедия",
+      "page": "https://en.wikipedia.org/wiki/Obninsk_Nuclear_Power_Plant",
+      "src": "img/w/4f4eb2a183f1.jpg",
+      "full": "img/w/full/4f4eb2a183f1.jpg"
      }
     },
     {
@@ -4556,7 +4574,10 @@
      "img": {
       "wiki": "en:Fortran",
       "cap": "Перфокарта с программой на Фортране.",
-      "credit": "Википедия"
+      "credit": "Википедия",
+      "page": "https://en.wikipedia.org/wiki/Fortran",
+      "src": "img/w/2938d1c452b8.jpg",
+      "full": "img/w/full/2938d1c452b8.jpg"
      }
     },
     {
@@ -4587,7 +4608,10 @@
      "img": {
       "wiki": "en:Tokamak",
       "cap": "Токамак.",
-      "credit": "Википедия"
+      "credit": "Википедия",
+      "page": "https://en.wikipedia.org/wiki/Tokamak",
+      "src": "img/w/24426d82bf04.jpg",
+      "full": "img/w/full/24426d82bf04.jpg"
      }
     },
     {
@@ -4601,7 +4625,10 @@
      "img": {
       "wiki": "en:Artificial cardiac pacemaker",
       "cap": "Кардиостимулятор.",
-      "credit": "Википедия"
+      "credit": "Википедия",
+      "page": "https://en.wikipedia.org/wiki/Pacemaker",
+      "src": "img/w/8c9706358eb1.jpg",
+      "full": "img/w/full/8c9706358eb1.jpg"
      }
     },
     {
@@ -4669,7 +4696,10 @@
      "img": {
       "wiki": "en:Theodore Maiman",
       "cap": "Теодор Мейман с первым лазером.",
-      "credit": "Википедия"
+      "credit": "Википедия",
+      "page": "https://en.wikipedia.org/wiki/Theodore_Maiman",
+      "src": "img/w/5c471c9a62c3.jpg",
+      "full": "img/w/full/5c471c9a62c3.jpg"
      }
     },
     {
@@ -4683,7 +4713,10 @@
      "img": {
       "wiki": "en:Combined oral contraceptive pill",
       "cap": "Упаковка таблеток.",
-      "credit": "Википедия"
+      "credit": "Википедия",
+      "page": "https://en.wikipedia.org/wiki/Combined_oral_contraceptive_pill",
+      "src": "img/w/2e42ebbaf7cf.jpg",
+      "full": "img/w/full/2e42ebbaf7cf.jpg"
      }
     },
     {
@@ -4723,7 +4756,10 @@
      "img": {
       "wiki": "en:Unimate",
       "cap": "Робот Unimate.",
-      "credit": "Википедия"
+      "credit": "Википедия",
+      "page": "https://en.wikipedia.org/wiki/Unimate",
+      "src": "img/w/af3d0f6f16e5.jpg",
+      "full": "img/w/full/af3d0f6f16e5.jpg"
      }
     },
     {
@@ -4771,7 +4807,10 @@
      "img": {
       "wiki": "en:Spacewar!",
       "cap": "Spacewar! на PDP-1.",
-      "credit": "Википедия"
+      "credit": "Википедия",
+      "page": "https://en.wikipedia.org/wiki/Spacewar%21",
+      "src": "img/w/aa4abd1d5051.jpg",
+      "full": "img/w/full/aa4abd1d5051.jpg"
      }
     },
     {
@@ -4826,7 +4865,10 @@
      "img": {
       "wiki": "en:Moore's law",
       "cap": "График закона Мура.",
-      "credit": "Википедия"
+      "credit": "Википедия",
+      "page": "https://en.wikipedia.org/wiki/Moore%27s_law",
+      "src": "img/w/8eb819c48b04.jpg",
+      "full": "img/w/full/8eb819c48b04.jpg"
      }
     },
     {
@@ -4840,7 +4882,10 @@
      "img": {
       "wiki": "en:ELIZA",
       "cap": "Диалог с ELIZA.",
-      "credit": "Википедия"
+      "credit": "Википедия",
+      "page": "https://en.wikipedia.org/wiki/ELIZA",
+      "src": "img/w/24b924fd7a7e.jpg",
+      "full": "img/w/full/24b924fd7a7e.jpg"
      }
     },
     {
@@ -4854,7 +4899,10 @@
      "img": {
       "wiki": "en:Luna 9",
       "cap": "Станция «Луна-9».",
-      "credit": "Википедия"
+      "credit": "Википедия",
+      "page": "https://en.wikipedia.org/wiki/Luna_9",
+      "src": "img/w/9f52b8ac4941.jpg",
+      "full": "img/w/full/9f52b8ac4941.jpg"
      }
     }
    ]
@@ -4875,7 +4923,10 @@
      "img": {
       "wiki": "en:Christiaan Barnard",
       "cap": "Кристиан Барнард.",
-      "credit": "Википедия"
+      "credit": "Википедия",
+      "page": "https://en.wikipedia.org/wiki/Christiaan_Barnard",
+      "src": "img/w/63dacad0ba54.jpg",
+      "full": "img/w/full/63dacad0ba54.jpg"
      }
     },
     {
@@ -4906,7 +4957,10 @@
      "img": {
       "wiki": "en:Apollo 11",
       "cap": "Базз Олдрин на Луне.",
-      "credit": "Википедия"
+      "credit": "Википедия",
+      "page": "https://en.wikipedia.org/wiki/Apollo_11",
+      "src": "img/w/08d7e8b0a6ff.jpg",
+      "full": "img/w/full/08d7e8b0a6ff.jpg"
      }
     },
     {
@@ -4920,7 +4974,10 @@
      "img": {
       "wiki": "en:ARPANET",
       "cap": "Схема ARPANET.",
-      "credit": "Википедия"
+      "credit": "Википедия",
+      "page": "https://en.wikipedia.org/wiki/ARPANET",
+      "src": "img/w/399084595a2e.jpg",
+      "full": "img/w/full/399084595a2e.jpg"
      }
     },
     {
@@ -4952,7 +5009,10 @@
      "img": {
       "wiki": "en:Intel 4004",
       "cap": "Intel 4004.",
-      "credit": "Википедия"
+      "credit": "Википедия",
+      "page": "https://en.wikipedia.org/wiki/Intel_4004",
+      "src": "img/w/096ea8591609.jpg",
+      "full": "img/w/full/096ea8591609.jpg"
      }
     },
     {
@@ -4967,7 +5027,10 @@
      "img": {
       "wiki": "en:Voyager Golden Record",
       "cap": "Золотая пластинка «Вояджера».",
-      "credit": "Википедия"
+      "credit": "Википедия",
+      "page": "https://en.wikipedia.org/wiki/Voyager_Golden_Record",
+      "src": "img/w/aae5c4ef7cb1.jpg",
+      "full": "img/w/full/aae5c4ef7cb1.jpg"
      }
     },
     {
@@ -4981,7 +5044,10 @@
      "img": {
       "wiki": "en:In vitro fertilisation",
       "cap": "ЭКО: оплодотворение под микроскопом.",
-      "credit": "Википедия"
+      "credit": "Википедия",
+      "page": "https://en.wikipedia.org/wiki/In_vitro_fertilisation",
+      "src": "img/w/6b5631772f7a.jpg",
+      "full": "img/w/full/6b5631772f7a.jpg"
      }
     },
     {
@@ -4995,7 +5061,10 @@
      "img": {
       "wiki": "en:John Searle",
       "cap": "Джон Сёрл.",
-      "credit": "Википедия"
+      "credit": "Википедия",
+      "page": "https://en.wikipedia.org/wiki/John_Searle",
+      "src": "img/w/6d6f8a18bf68.jpg",
+      "full": "img/w/full/6d6f8a18bf68.jpg"
      }
     },
     {
@@ -5009,7 +5078,10 @@
      "img": {
       "wiki": "en:William Gibson",
       "cap": "Уильям Гибсон.",
-      "credit": "Википедия"
+      "credit": "Википедия",
+      "page": "https://en.wikipedia.org/wiki/William_Gibson",
+      "src": "img/w/985829a0787b.jpg",
+      "full": "img/w/full/985829a0787b.jpg"
      }
     },
     {
@@ -5024,7 +5096,10 @@
      "img": {
       "wiki": "en:World Wide Web",
       "cap": "Логотип Всемирной паутины.",
-      "credit": "Википедия"
+      "credit": "Википедия",
+      "page": "https://en.wikipedia.org/wiki/World_Wide_Web",
+      "src": "img/w/340367c44868.jpg",
+      "full": "img/w/full/340367c44868.jpg"
      }
     },
     {
@@ -5038,7 +5113,10 @@
      "img": {
       "wiki": "en:51 Pegasi b",
       "cap": "51 Пегаса b в представлении художника.",
-      "credit": "Википедия"
+      "credit": "Википедия",
+      "page": "https://en.wikipedia.org/wiki/51_Pegasi_b",
+      "src": "img/w/a762819959d2.jpg",
+      "full": "img/w/full/a762819959d2.jpg"
      }
     },
     {
@@ -5085,7 +5163,10 @@
      "img": {
       "wiki": "en:Google Search",
       "cap": "Главная страница Google.",
-      "credit": "Википедия"
+      "credit": "Википедия",
+      "page": "https://en.wikipedia.org/wiki/Google_Search",
+      "src": "img/w/47aec7bdaae7.jpg",
+      "full": "img/w/full/47aec7bdaae7.jpg"
      }
     },
     {
@@ -5128,7 +5209,10 @@
      "img": {
       "wiki": "en:Nick Bostrom",
       "cap": "Ник Бостром.",
-      "credit": "Википедия"
+      "credit": "Википедия",
+      "page": "https://en.wikipedia.org/wiki/Nick_Bostrom",
+      "src": "img/w/bd830841511c.jpg",
+      "full": "img/w/full/bd830841511c.jpg"
      }
     },
     {
@@ -5143,7 +5227,10 @@
      "img": {
       "wiki": "en:Human Genome Project",
       "cap": "Логотип проекта «Геном человека».",
-      "credit": "Википедия"
+      "credit": "Википедия",
+      "page": "https://en.wikipedia.org/wiki/Human_Genome_Project",
+      "src": "img/w/d112598eae2e.jpg",
+      "full": "img/w/full/d112598eae2e.jpg"
      }
     },
     {
@@ -5155,7 +5242,10 @@
      "img": {
       "wiki": "en:Stanisław Lem",
       "cap": "Станислав Лем.",
-      "credit": "Википедия"
+      "credit": "Википедия",
+      "page": "https://en.wikipedia.org/wiki/Stanis%C5%82aw_Lem",
+      "src": "img/w/8cd6135c161d.jpg",
+      "full": "img/w/full/8cd6135c161d.jpg"
      }
     },
     {
@@ -5169,7 +5259,10 @@
      "img": {
       "wiki": "en:IPhone (1st generation)",
       "cap": "Первый iPhone.",
-      "credit": "Википедия"
+      "credit": "Википедия",
+      "page": "https://en.wikipedia.org/wiki/IPhone_%281st_generation%29",
+      "src": "img/w/417624afc11c.jpg",
+      "full": "img/w/full/417624afc11c.jpg"
      }
     },
     {
@@ -5198,7 +5291,10 @@
      "img": {
       "wiki": "en:CRISPR",
       "cap": "Схема CRISPR-Cas9.",
-      "credit": "Википедия"
+      "credit": "Википедия",
+      "page": "https://en.wikipedia.org/wiki/CRISPR",
+      "src": "img/w/27e3b50e8d26.jpg",
+      "full": "img/w/full/27e3b50e8d26.jpg"
      }
     },
     {
@@ -5227,7 +5323,10 @@
      "img": {
       "wiki": "en:Oculus Rift",
       "cap": "Oculus Rift.",
-      "credit": "Википедия"
+      "credit": "Википедия",
+      "page": "https://en.wikipedia.org/wiki/Oculus_Rift",
+      "src": "img/w/ce46e4bf2c61.jpg",
+      "full": "img/w/full/ce46e4bf2c61.jpg"
      }
     },
     {
@@ -5242,7 +5341,10 @@
      "img": {
       "wiki": "en:AlphaFold",
       "cap": "Структура белка.",
-      "credit": "Википедия"
+      "credit": "Википедия",
+      "page": "https://en.wikipedia.org/wiki/AlphaFold",
+      "src": "img/w/46169e954851.jpg",
+      "full": "img/w/full/46169e954851.jpg"
      }
     },
     {
@@ -5257,7 +5359,10 @@
      "img": {
       "wiki": "en:ChatGPT",
       "cap": "ChatGPT.",
-      "credit": "Википедия"
+      "credit": "Википедия",
+      "page": "https://en.wikipedia.org/wiki/ChatGPT",
+      "src": "img/w/2b7e8234cb55.jpg",
+      "full": "img/w/full/2b7e8234cb55.jpg"
      }
     },
     {
@@ -5271,7 +5376,10 @@
      "img": {
       "wiki": "en:National Ignition Facility",
       "cap": "Камера мишени NIF.",
-      "credit": "Википедия"
+      "credit": "Википедия",
+      "page": "https://en.wikipedia.org/wiki/National_Ignition_Facility",
+      "src": "img/w/0098cc4d1c18.jpg",
+      "full": "img/w/full/0098cc4d1c18.jpg"
      }
     },
     {
@@ -5285,7 +5393,10 @@
      "img": {
       "wiki": "en:James Webb Space Telescope",
       "cap": "Зеркало «Джеймса Уэбба».",
-      "credit": "Википедия"
+      "credit": "Википедия",
+      "page": "https://en.wikipedia.org/wiki/James_Webb_Space_Telescope",
+      "src": "img/w/9a92f01f7eac.jpg",
+      "full": "img/w/full/9a92f01f7eac.jpg"
      }
     },
     {
@@ -5300,7 +5411,10 @@
      "img": {
       "wiki": "en:Geoffrey Hinton",
       "cap": "Джеффри Хинтон.",
-      "credit": "Википедия"
+      "credit": "Википедия",
+      "page": "https://en.wikipedia.org/wiki/Geoffrey_Hinton",
+      "src": "img/w/560f21339923.jpg",
+      "full": "img/w/full/560f21339923.jpg"
      }
     },
     {
@@ -5315,7 +5429,10 @@
      "img": {
       "wiki": "en:Neuralink",
       "cap": "Neuralink.",
-      "credit": "Википедия"
+      "credit": "Википедия",
+      "page": "https://en.wikipedia.org/wiki/Neuralink",
+      "src": "img/w/0667faf191b0.jpg",
+      "full": "img/w/full/0667faf191b0.jpg"
      }
     },
     {
@@ -5329,7 +5446,10 @@
      "img": {
       "wiki": "en:Apple Vision Pro",
       "cap": "Apple Vision Pro.",
-      "credit": "Википедия"
+      "credit": "Википедия",
+      "page": "https://en.wikipedia.org/wiki/Apple_Vision_Pro",
+      "src": "img/w/1d15df228b7d.jpg",
+      "full": "img/w/full/1d15df228b7d.jpg"
      }
     }
    ]
