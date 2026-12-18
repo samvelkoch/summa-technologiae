@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Опыты · «Сумма технологии»</title>
+<meta name="description" content="Игра и опыты по «Сумме технологии» Лема: выберись из фантомата, посчитай молчание Вселенной, проверь мегабитовую бомбу.">
+<meta name="theme-color" content="#f5f5f5">
+<script>(function(){var m='light';try{m=localStorage.getItem('sum-theme-mode')||'light';}catch(e){}if(m!=='auto')document.documentElement.setAttribute('data-theme',m);})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;1,500&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css?v=1">
+<link rel="stylesheet" href="summa.css?v=8">
+<link rel="stylesheet" href="lab.css?v=1">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="top-row"><p class="eyebrow">Спутник к книге · Станислав Лем, 1964</p><button class="theme-btn" id="theme-btn" type="button" aria-label="Тема оформления"></button></div>
+    <div class="brand"><h1><a class="home" href="index.html">Сумма <em>технологии</em></a></h1></div>
+  </div>
+</header>
+
+<nav class="tabbar" aria-label="Разделы">
+  <div class="in">
+    <a href="index.html#book" data-tab="book"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C4 4.7 4.7 4 5.5 4H11v16H5.5C4.7 20 4 19.3 4 18.5z"/><path d="M13 4h5.5c.8 0 1.5.7 1.5 1.5v13c0 .8-.7 1.5-1.5 1.5H13z"/></svg>Книга</a>
+    <a href="index.html#terms" data-tab="terms"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5z"/><path d="M8 10h8M8 14h8M8 18h5"/></svg>Понятия</a>
+    <a href="index.html#forecast" data-tab="forecast"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg>Прогнозы</a>
+    <a href="index.html#ideas" data-tab="ideas"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="7" r="2.2"/><circle cx="18" cy="6" r="2.2"/><circle cx="12" cy="17" r="2.2"/><path d="M8 7.5l8-1M7 9l4 6M17 8l-4 7"/></svg>Идеи</a>
+    <a href="index.html#people" data-tab="people"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 19c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 13.2c2.8.4 5 2.8 5 5.8"/></svg>Люди</a>
+    <a href="index.html#quotes" data-tab="quotes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h4v4c0 3-1.5 5-4 6"/><path d="M14 7h4v4c0 3-1.5 5-4 6"/></svg>Цитаты</a>
+    <a href="index.html#world" data-tab="world"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.6 5.4 3.6 8.5s-1.1 5.9-3.6 8.5M12 3.5C9.5 6.1 8.4 8.9 8.4 12s1.1 5.9 3.6 8.5"/></svg>Эпоха</a>
+  <a href="lab.html" data-tab="lab" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5.5 9.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7.5 15h9"/></svg>Опыты</a>
+  </div>
+</nav>
+
+<main>
+  <!-- ХАБ -->
+  <section class="view" id="v-hub" data-view="hub" hidden>
+    <div class="wrap">
+      <div class="block">
+        <header><h2>Опыты</h2><p class="lead big">Лем не предсказывал, а ставил мысленные эксперименты. Здесь их можно поставить самому: сыграть против машины, которая подделывает мир, и пересчитать его цифры.</p></header>
+        <div class="lab-cards">
+          <a class="lab-card hero" href="#phantomat">
+            <span class="lc-k">Игра · гл. 6</span>
+            <b>Фантомат</b>
+            <span>Сеанс окончен, техник снимает электроды. Ты выходишь на улицу. Это реальность или продолжение спектакля? У тебя один день и несколько проверок, а машина учится на каждой.</span>
+            <span class="lc-go">Начать сеанс →</span>
+          </a>
+          <a class="lab-card" href="#silence">
+            <span class="lc-k">Опыт · гл. 3</span>
+            <b>Молчание Вселенной</b>
+            <span>Сколько цивилизаций живёт в Галактике прямо сейчас и почему мы их не слышим. Двигай ползунки, проверь три гипотезы Лема.</span>
+            <span class="lc-go">Открыть →</span>
+          </a>
+          <a class="lab-card" href="#megabit">
+            <span class="lc-k">Опыт · гл. 4</span>
+            <b>Мегабитовая бомба</b>
+            <span>Учёных всё больше, открытий на каждого всё меньше. Цифры Лема против данных XXI века и его «лотерея науки».</span>
+            <span class="lc-go">Открыть →</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ФАНТОМАТ -->
+  <section class="view" id="v-phantomat" data-view="phantomat" hidden>
+    <div class="wrap">
+      <p class="back"><a href="#">← Все опыты</a></p>
+      <div class="ph" id="ph">
+        <div class="ph-top">
+          <span class="ph-clock" id="ph-clock"></span>
+          <span class="ph-lvl" id="ph-lvl"></span>
+          <button type="button" class="ph-snd" id="ph-snd" aria-pressed="false" title="Звук">звук: выкл</button>
+        </div>
+        <div class="ph-meter" id="ph-meter" hidden>
+          <div class="pm-scale"><span>реальность</span><span>спектакль</span></div>
+          <div class="pm-track"><i class="pm-needle" id="pm-needle"></i></div>
+          <p class="pm-val" id="pm-val"></p>
+        </div>
+        <div class="ph-text" id="ph-text" aria-live="polite"></div>
+        <div class="ph-acts" id="ph-acts"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- МОЛЧАНИЕ -->
+  <section class="view" id="v-silence" data-view="silence" hidden>
+    <div class="wrap">
+      <p class="back"><a href="#">← Все опыты</a></p>
+      <div class="block">
+        <header><p class="eyebrow">Опыт · гл. 3 «Космические цивилизации»</p><h2>Молчание Вселенной</h2>
+          <p class="lead">В 1964 году Лем пересказывает расчёты фон Хорнера, Шкловского и Брэйсуэлла: чем короче живут цивилизации, тем дальше они друг от друга и тем понятнее тишина. А потом задаёт вопрос, на который нет ответа до сих пор.</p></header>
+        <div class="si">
+          <div class="si-stage"><canvas id="si-cv" aria-label="Галактика: точки — цивилизации, живущие сейчас"></canvas><p class="si-cap" id="si-cap"></p></div>
+          <div class="si-side">
+            <div class="chips si-hyp" id="si-hyp" role="group" aria-label="Гипотезы Лема"></div>
+            <div class="si-ctl" id="si-ctl"></div>
+            <div class="si-out" id="si-out" aria-live="polite"></div>
+          </div>
+        </div>
+        <div class="lab-notes" id="si-notes"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- МЕГАБИТ -->
+  <section class="view" id="v-megabit" data-view="megabit" hidden>
+    <div class="wrap">
+      <p class="back"><a href="#">← Все опыты</a></p>
+      <div class="block">
+        <header><p class="eyebrow">Опыт · гл. 4 «Интеллектроника»</p><h2>Мегабитовая бомба</h2>
+          <p class="lead">Лем берёт три экспоненты: журналы удваиваются за 15 лет, учёные за 10, открытия за 30. Из разницы скоростей следует неприятное: каждый новый учёный приносит всё меньше. Проверим, что из этого вышло.</p></header>
+        <div class="card mb-chart"><div class="mb-head"><b>Рост с 1964 года, во сколько раз</b><span class="muted" id="mb-yl"></span></div><svg id="mb-svg" role="img" aria-label="Три экспоненты Лема"></svg>
+          <label class="rng"><span>Год: <b id="mb-yv"></b></span><input type="range" id="mb-y" min="1964" max="2064" value="2026" step="1"></label>
+          <div class="mb-read" id="mb-read"></div></div>
+        <div class="lab-notes" id="mb-notes"></div>
+        <div class="card lot">
+          <h3>Лотерея науки</h3>
+          <p class="muted">Лем: миллион билетов, тысяча выигрышных. «Если, однако, это общество выкупит только половину билетов, может оказаться, что выигрыш не падет ни на один из них». Проверь.</p>
+          <label class="rng"><span>Общество покупает билетов: <b id="lot-fv"></b></span><input type="range" id="lot-f" min="1" max="99" value="50"></label>
+          <label class="rng"><span>Выигрышных билетов: <b id="lot-wv"></b></span><input type="range" id="lot-w" min="0" max="30" value="30"></label>
+          <canvas id="lot-cv" aria-hidden="true"></canvas>
+          <div class="lot-btns"><button type="button" class="chip" id="lot-go">Тянуть билеты</button></div>
+          <div class="lot-out" id="lot-out" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="foot"><div class="wrap"><a href="index.html">Спутник к книге</a> · <a href="method.html">Как это сделано?</a> · <a href="https://github.com/samvelkoch/summa-technologiae">Код на GitHub</a></div></footer>
+
+<script src="theme.js?v=1"></script>
+<script src="lab.js?v=2" defer></script>
+</body>
+</html>

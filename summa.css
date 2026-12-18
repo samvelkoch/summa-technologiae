@@ -176,3 +176,10 @@ html,body{overflow-x:clip}
 .chips{flex-wrap:wrap;overflow:visible}
 .chips .chip{white-space:normal;text-align:left}
 @media (max-width:640px){.chips{gap:6px}.chips .chip{font-size:.86rem;min-height:36px;padding:6px 12px}}
+/* 8 вкладок: + «Опыты» */
+nav.tabbar .in{grid-template-columns:repeat(8,1fr)}
+@media (max-width:480px){nav.tabbar a{font-size:.66rem;letter-spacing:-.01em}nav.tabbar a svg{width:22px;height:22px}}
+.lab-teaser{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--bg);background:var(--ink);border-radius:14px;padding:18px 20px;max-width:var(--measure)}
+.lab-teaser b{font:700 1.35rem/1.2 var(--f-display)}
+.lab-teaser span{font-size:.95rem;opacity:.85}
+.lab-teaser .lc-k{font:500 .72rem var(--f-mono);letter-spacing:.08em;text-transform:uppercase;opacity:.7}
