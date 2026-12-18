@@ -21,6 +21,7 @@ function route(){
   if(!INIT[h]){ INIT[h]=1; if(h==='phantomat') Phantomat(); if(h==='silence') Silence(); if(h==='megabit') Megabit(); }
   if(h==='silence'&&window.__siResize) window.__siResize();
   if(h!=='phantomat'&&window.__phMute) window.__phMute();
+  document.body.classList.toggle('game',h==='phantomat');
   window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',route);
@@ -109,7 +110,8 @@ var ACTS={
 var DAY0=9, DAY1=22;
 
 function Phantomat(){
-  var box=$('ph-text'), acts=$('ph-acts'), S, typing=null, snd=Sound();
+  var box=$('ph-text'), acts=$('ph-acts'), S, typing=null, snd=Sound(), V=window.PhScene?PhScene($('ph-cv')):{scene:function(){},set:function(){},mode:function(){},glitch:function(){},dissolve:function(cb){cb();}};
+  function lvMode(){ return !phantom()?'real':S.k===0?'crude':S.k===1?'lag':'subtle'; }
   var showMeter=LS.get('ph-meter')!=='off';
   window.__phMute=function(){ snd.off(); };
   $('ph-snd').onclick=function(){ var on=!snd.on; if(on) snd.start(); else snd.off(); this.setAttribute('aria-pressed',on); this.textContent='звук: '+(on?'вкл':'выкл'); };
@@ -134,11 +136,11 @@ function Phantomat(){
     l.textContent='день '+(S.k+1); }
   function meter(){ var m=$('ph-meter'); m.hidden=!showMeter||!S||S.stage!=='day'; if(m.hidden) return;
     var p=1/(1+Math.exp(-S.L)); $('pm-needle').style.left=(p*100).toFixed(1)+'%';
-    $('pm-val').textContent='По Байесу: '+Math.round(p*100)+'% за то, что это спектакль';
+    $('pm-pc').textContent=Math.round(p*100)+'%'; $('pm-pc').title='По Байесу: вероятность, что это спектакль';
     snd.tension(1-Math.abs(p-.5)*2); }
 
   /* --- начало --- */
-  function intro(){ S=null; clear(); setTop(); meter();
+  function intro(){ S=null; clear(); setTop(); meter(); V.scene('salon',{sitter:false}); V.mode('real');
     box.appendChild(el('p','ph-title','Фантомат'));
     para('Фантоматика стала развлечением, как когда-то кино. Машина подаёт в нервы сигналы, неотличимые от настоящих, и мир отвечает на каждое твоё движение.');
     para('Ты покупаешь билет на двухчасовой сеанс. Куда?');
@@ -151,11 +153,11 @@ function Phantomat(){
       if(games) opt.appendChild(el('p','muted','Сыграно: '+games+' · выбралось в явь: '+best));
       acts.appendChild(opt);
     }); }
-  function choosePlace(p){ clear(); S={place:p};
+  function choosePlace(p){ clear(); S={place:p}; V.scene('salon',{}); V.mode('real');
     para('Салон на тихой улице. Мягкое кресло, холодные электроды на висках. Техник в сером халате проверяет контакты.');
     para('Пока он возится, вспомни одну вещь, о которой знаешь только ты. Никому её не называй.');
     after(function(){ SECRETS.forEach(function(s){ hintBtn(s.name,s.lem?'Пример Лема':'',function(){ S.secret=s; tour(); }); }); }); }
-  function tour(){ clear();
+  function tour(){ clear(); V.scene(S.place.id==='rocky'?'peaks':S.place.id,{}); V.mode('lag');
     S.place.tour.forEach(function(t){ para(t); });
     para('Свет гаснет. Кто-то осторожно снимает электроды. «Сеанс окончен, — говорит техник. — Как вам?» Он провожает тебя до дверей и вежливо прощается.');
     after(function(){ btn('Выйти на улицу →',function(){ start(); },'go'); setTimeout(seeActs,350); }); }
@@ -176,7 +178,9 @@ function Phantomat(){
   function naive(key,o){ var t=T[key], P=key==='open'?t.P0:t.P; return Math.log((P[o]||1e-3)/(t.R[o]||1e-3)); }
   function level(){ clear(); S.stage='day'; S.t=DAY0; S.L=0; S.used={}; S.lv={real:!phantom(),acts:[],L:[]};
     var o=sample('open'); S.lv.open=o; S.L+=naive('open',o); S.lv.L.push(S.L);
-    para(pick(OPEN[o]));
+    var oi=Math.floor(Math.random()*OPEN[o].length); para(OPEN[o][oi]);
+    V.scene('street',{saucer:o==='cat'&&oi===0,shake:o==='cat'&&oi===0?1:0,ruin:o==='odd'&&oi===0,man:true,flick:o==='cat'}); V.mode(lvMode());
+    if(S.k===0&&!S.hinted){ S.hinted=1; para('Веди пальцем по картинке: смотри, успевает ли мир за взглядом.','ph-hint'); }
     setTop(); meter(); after(menu); }
   function menu(){ acts.textContent='';
     var left=DAY1-S.t;
@@ -186,7 +190,9 @@ function Phantomat(){
     [b1,b2].forEach(function(b,i){ b.type='button'; dec.appendChild(b); b.onclick=function(){ if(b.dataset.arm){ decide(i===0); } else { [b1,b2].forEach(function(x){ delete x.dataset.arm; x.classList.remove('arm'); }); b.dataset.arm=1; b.classList.add('arm'); b.textContent=(i===0?'Точно спектакль?':'Точно реальность?')+' Нажми ещё раз'; } }; });
     if(left<1){ para('Ночь. Город затих. Проверять больше нечего, остаётся решить.','dim'); }
     setTimeout(seeActs,350); }
-  function act(k){ var a=ACTS[k]; S.used[k]=1; S.t+=a.cost; acts.textContent='';
+  function act(k){ var a=ACTS[k]; S.used[k]=1; S.t+=a.cost; clear();
+    var sc={squat:['room',{}],secret:['room',{prop:S.secret.id==='ticket'?'book':S.secret.id}],sage:['study',{}],friend:['room',{guest:true}],street:['street',{man:true}],physics:['room',{keys:true}]}[k];
+    V.scene(sc[0],sc[1]); V.mode(lvMode());
     var o=null, txt;
     if(k==='friend'){ S.told=true;
       txt='Старый друг слушает, не перебивая. Потом смеётся: «Тебе надо выспаться. Хочешь, проверь на мне, спроси что угодно». Ты рассказываешь ему всё, даже про то, что '+S.secret.name.charAt(0).toLowerCase()+S.secret.name.slice(1)+'. Становится легче.';
@@ -194,6 +200,8 @@ function Phantomat(){
     } else {
       o=sample(k==='secret'?'secret':k); S.L+=naive(k,o);
       txt=k==='secret'?S.secret[o]:pick(a.out[o]);
+      if(k==='sage'&&o==='flat') V.set({flat:true});
+      if(k==='secret'&&S.secret.id==='drawer'){ var t0=performance.now(); (function op(){ var x=Math.min(1,(performance.now()-t0)/(o==='same'?2200:600)); V.set({open:o==='same'?x*(1+.15*Math.sin(x*40)):x}); if(x<1) requestAnimationFrame(op); })(); }
       para(txt); S.lv.acts.push({k:k,o:o,lr:naive(k,o)});
       if(k==='physics') q('physics');
       if(k==='squat'&&!S.seenSquat){ S.seenSquat=1; q('squat'); }
@@ -206,8 +214,9 @@ function Phantomat(){
 
   function decide(spect){ acts.textContent=''; S.lv.call=spect?'spect':'real'; S.levels.push(S.lv);
     if(spect&&phantom()){ S.d--; S.k++;
-      clear(); S.stage='wake'; setTop(); meter();
+      clear(); S.stage='wake'; setTop(); meter(); V.glitch(1.6); snd.pulse();
       para('Ты говоришь вслух: «Это спектакль». Мир замирает на полуслове. Прохожий застывает с поднятой ногой.','big');
+      V.dissolve(function(){ V.scene('salon',{smile:true}); V.mode('real'); V.glitch(.8); });
       para('Кресло. Провода. Холод электродов на висках. Техник любезно улыбается: «Простите, это было сверх программы. Подарок от заведения». Он провожает тебя до дверей.');
       if(S.k===1){ q('wake'); q('levels'); }
       if(S.k===2) q('chess');
@@ -217,17 +226,20 @@ function Phantomat(){
     end(spect); }
 
   function end(spect){ clear(); S.stage='end'; setTop(); meter(); snd.off(); var p=1/(1+Math.exp(-S.L)); var win=!spect&&!phantom();
-    if(win){ LS.set('ph-wins',(+LS.get('ph-wins')||0)+1);
+    V.mode('real');
+    if(win){ LS.set('ph-wins',(+LS.get('ph-wins')||0)+1); V.scene('room',{prop:S.secret.id==='ticket'?'book':S.secret.id});
       box.appendChild(el('p','ph-title','Явь'));
       para('Ты живёшь дальше. '+(S.secret.id==='drawer'?'Ящик заедает.':S.secret.id==='stair'?'Ступенька скрипит.':'Билет лежит на своей странице.')+' Сеанс в фантомате вспоминается как странный сон.');
       para('Это действительно была реальность. Но узнать это наверняка было нельзя: стрелка показывала '+Math.round((1-p)*100)+'% за явь, не сто.');
       q('prob');
     } else if(!spect){
+      V.scene('salon',{smile:true}); V.glitch(1.2);
       box.appendChild(el('p','ph-title','Капсула'));
       para('Ты живёшь дальше. Работа, лето, чьи-то свадьбы. Мир безупречен и немного слишком внимателен к тебе.');
       para('Однажды вечером всё замирает на полуслове. Кресло, провода. «Сеанс окончен», — говорит техник. Над тобой '+(S.d===1?'был ещё один спектакль':'было ещё '+S.d+' спектакля')+'.');
       q('wake');
     } else {
+      V.scene('street',{man:true,flick:true});
       box.appendChild(el('p','ph-title','Лабиринт'));
       para('Ты говоришь вслух: «Это спектакль». Ничего не происходит. Ты повторяешь громче. Прохожий оборачивается.');
       para('Мир не замирает, потому что он настоящий. Но ты уже не можешь в это поверить. Ты ищешь швы в каждом лице.');
@@ -324,29 +336,37 @@ function Silence(){
     else if(!st.exp&&r.Nl>=0.5){ v.textContent='Долгожители есть, но не строят звёздных машин и не шлют зондов. Тишина объяснима: это гипотеза III, к которой Лем склоняется и из которой растёт вся остальная книга.'; v.className='verdict'; }
     else { v.textContent='Тишина объяснима: соседи далеко или их нет. Но Лем возражает: статистика не может запретить исключения, кто-то должен был уцелеть.'; v.className='verdict'; }
     cap.textContent=r.N<1?'Сейчас в Галактике, скорее всего, никого, кроме нас.':'Точки — цивилизации, живущие сейчас'+(r.N>900?' (показано 900 из '+fmt(r.N)+')':'')+'. Кольцо — расстояние до ближайших соседей.';
+    var big=$('si-big'); big.textContent=''; big.appendChild(el('b',null,r.N<1?'0':'≈ '+fmt(r.N))); big.appendChild(el('span',null,r.N<1?'кроме нас — никого':'цивилизаций живут сейчас'));
     G.set(r,st.exp); }
   /* --- галактика на canvas --- */
-  var G=(function(){ var ctx=cv.getContext('2d'), W=0,H=0,R=0,dpr=1, stars=null, civ=[], bub=[], ring=0, raf=0, t0=performance.now(), ink='#000', bg='#fff';
-    function pos(){ for(;;){ var arm=Math.floor(Math.random()*2), r=Math.pow(Math.random(),.6), th=arm*Math.PI+r*4.2+(Math.random()-.5)*(.9-r*.4); if(Math.random()<.25){ th=Math.random()*Math.PI*2; } return [Math.cos(th)*r,Math.sin(th)*r*.62]; } }
-    function size(){ var b=cv.getBoundingClientRect(); if(!b.width) return; dpr=Math.min(2,window.devicePixelRatio||1); W=b.width; H=Math.round(b.width*.72); cv.style.height=H+'px'; cv.width=W*dpr; cv.height=H*dpr; R=W*.46; ink=css('--ink'); bg=css('--surface'); stars=null; }
-    function bake(){ stars=document.createElement('canvas'); stars.width=cv.width; stars.height=cv.height; var c=stars.getContext('2d'); c.scale(dpr,dpr); c.fillStyle=ink;
-      for(var i=0;i<2600;i++){ var p=pos(); c.globalAlpha=.08+Math.random()*.22; c.fillRect(W/2+p[0]*R,H/2+p[1]*R,1,1); }
-      var g=c.createRadialGradient(W/2,H/2,0,W/2,H/2,R*.22); g.addColorStop(0,ink); g.addColorStop(1,'transparent'); c.globalAlpha=.25; c.fillStyle=g; c.beginPath(); c.ellipse(W/2,H/2,R*.22,R*.14,0,0,7); c.fill(); }
-    var US=[.52,.05];
+  var G=(function(){ var ctx=cv.getContext('2d'), W=0,H=0,R=0,dpr=1, stars=null, civ=[], bub=[], ring=0, raf=0, t0=performance.now(), ink='#eee', bg='#0e0e0e', SQ=.62, OM=.025;
+    function pos(){ var arm=Math.floor(Math.random()*2), r=Math.pow(Math.random(),.6), th=arm*Math.PI+r*4.2+(Math.random()-.5)*(.9-r*.4); if(Math.random()<.25) th=Math.random()*Math.PI*2; return [r,th]; }
+    function colors(){ var cs=getComputedStyle(cv.parentNode); ink=cs.getPropertyValue('--pfg').trim()||'#eee'; bg=cs.getPropertyValue('--pbg').trim()||'#0e0e0e'; }
+    function size(){ var b=cv.getBoundingClientRect(); if(!b.width) return; dpr=Math.min(2,window.devicePixelRatio||1); W=b.width; H=Math.round(b.width*.78); cv.style.height=H+'px'; cv.width=W*dpr; cv.height=H*dpr; R=W*.47; colors(); stars=null; }
+    function bake(){ var S=Math.ceil(R*2*dpr)+4; stars=document.createElement('canvas'); stars.width=S; stars.height=S; var c=stars.getContext('2d'); c.scale(dpr,dpr); c.translate(R+2/dpr,R+2/dpr); c.fillStyle=ink;
+      for(var i=0;i<5200;i++){ var p=pos(), x=Math.cos(p[1])*p[0]*R, y=Math.sin(p[1])*p[0]*R; c.globalAlpha=.06+Math.random()*.3; var sz=Math.random()<.04?1.6:.9; c.fillRect(x,y,sz,sz); }
+      var g=c.createRadialGradient(0,0,0,0,0,R*.3); g.addColorStop(0,ink); g.addColorStop(1,'rgba(0,0,0,0)'); c.globalAlpha=.4; c.fillStyle=g; c.beginPath(); c.arc(0,0,R*.3,0,7); c.fill(); }
+    var US=[.52,.12];
+    function P(r,th,t){ var a=th+OM*t; return [W/2+Math.cos(a)*r*R, H/2+Math.sin(a)*r*R*SQ]; }
     function frame(now){ raf=requestAnimationFrame(frame); if(!W||cv.offsetParent===null) return; if(!stars) bake(); var t=(now-t0)/1000;
-      ctx.setTransform(dpr,0,0,dpr,0,0); ctx.fillStyle=bg; ctx.fillRect(0,0,W,H); ctx.drawImage(stars,0,0,W,H);
-      ctx.fillStyle=ink; civ.forEach(function(c){ var a=Math.sin(t*c.f+c.ph); if(a<0) return; ctx.globalAlpha=a*.9; ctx.beginPath(); ctx.arc(W/2+c.x*R,H/2+c.y*R,1.8,0,7); ctx.fill(); });
-      bub.forEach(function(b){ var g=Math.min(1,(t-b.t)/6); ctx.globalAlpha=.12; ctx.beginPath(); ctx.ellipse(W/2+b.x*R,H/2+b.y*R,g*R*1.1,g*R*.7,0,0,7); ctx.fill(); ctx.globalAlpha=.5; ctx.strokeStyle=ink; ctx.lineWidth=1; ctx.stroke(); });
-      var ux=W/2+US[0]*R, uy=H/2+US[1]*R; ctx.globalAlpha=1; ctx.beginPath(); ctx.arc(ux,uy,3.2,0,7); ctx.fill(); ctx.font='500 11px JetBrains Mono, monospace'; ctx.fillText('мы',ux+6,uy-6);
-      if(ring>0){ ctx.globalAlpha=.7; ctx.setLineDash([3,4]); ctx.strokeStyle=ink; ctx.beginPath(); ctx.ellipse(ux,uy,ring*R,ring*R*.62,0,0,7); ctx.stroke(); ctx.setLineDash([]); }
+      ctx.setTransform(dpr,0,0,dpr,0,0); ctx.globalAlpha=1; ctx.fillStyle=bg; ctx.fillRect(0,0,W,H);
+      ctx.save(); ctx.translate(W/2,H/2); ctx.scale(1,SQ); ctx.rotate(OM*t); ctx.drawImage(stars,-R-2/dpr,-R-2/dpr,stars.width/dpr,stars.height/dpr); ctx.restore();
+      ctx.fillStyle=ink; ctx.strokeStyle=ink;
+      civ.forEach(function(c,i){ var a=Math.sin(t*c.f+c.ph); if(a<0) return; var p=P(c.r,c.th,t); ctx.globalAlpha=a*.25; ctx.beginPath(); ctx.arc(p[0],p[1],4.5,0,7); ctx.fill(); ctx.globalAlpha=a; ctx.beginPath(); ctx.arc(p[0],p[1],1.5,0,7); ctx.fill();
+        if(i<50){ var ph=((t*c.f/6.283+c.ph)%1+1)%1; ctx.globalAlpha=(1-ph)*.5*a; ctx.lineWidth=1; ctx.beginPath(); ctx.ellipse(p[0],p[1],ph*R*.12,ph*R*.12*SQ,0,0,7); ctx.stroke(); } });
+      bub.forEach(function(b){ var g=Math.min(1,(t-b.t)/7); if(g<=0) return; var p=P(b.r,b.th,t); ctx.globalAlpha=.13; ctx.beginPath(); ctx.ellipse(p[0],p[1],g*R*1.15,g*R*1.15*SQ,0,0,7); ctx.fill(); ctx.globalAlpha=.6; ctx.lineWidth=1.2; ctx.stroke();
+        ctx.globalAlpha=.35; for(var k=1;k<4;k++){ var gg=((t*.25+k/4)%1)*g; ctx.beginPath(); ctx.ellipse(p[0],p[1],gg*R*1.15,gg*R*1.15*SQ,0,0,7); ctx.stroke(); } });
+      var u=P(US[0],US[1],t), pl=.5+.5*Math.sin(t*3); ctx.globalAlpha=1; ctx.beginPath(); ctx.arc(u[0],u[1],3.2,0,7); ctx.fill(); ctx.globalAlpha=.6*pl; ctx.beginPath(); ctx.arc(u[0],u[1],6+pl*4,0,7); ctx.lineWidth=1; ctx.stroke();
+      ctx.globalAlpha=1; ctx.font='600 12px JetBrains Mono, monospace'; ctx.fillText('мы',u[0]+9,u[1]-8);
+      if(ring>0){ ctx.globalAlpha=.75; ctx.setLineDash([3,4]); ctx.beginPath(); ctx.ellipse(u[0],u[1],ring*R,ring*R*SQ,0,0,7); ctx.stroke(); ctx.setLineDash([]); }
       ctx.globalAlpha=1; }
     window.addEventListener('resize',function(){ size(); });
     window.__siResize=function(){ size(); };
     var mo=new MutationObserver(function(){ size(); }); mo.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
     size(); raf=requestAnimationFrame(frame);
     return { set:function(r,exp){ var n=Math.min(900,Math.floor(r.N)+(Math.random()<r.N%1?1:0)); var speed=Math.max(.15,Math.min(3,6/Math.log10(r.L+10)));
-        civ=[]; for(var i=0;i<n;i++){ var p=pos(); civ.push({x:p[0],y:p[1],f:speed*(.6+Math.random()*.8),ph:Math.random()*7}); }
-        bub=[]; if(exp&&r.Nl>=.5){ var nb=Math.min(4,Math.max(1,Math.round(Math.log10(r.Nl+1)))); for(var j=0;j<nb;j++){ var q=pos(); bub.push({x:q[0],y:q[1],t:(performance.now()-t0)/1000+j*.8}); } }
+        civ=[]; for(var i=0;i<n;i++){ var p=pos(); civ.push({r:p[0],th:p[1],f:speed*(.6+Math.random()*.8),ph:Math.random()*7}); }
+        bub=[]; if(exp&&r.Nl>=.5){ var nb=Math.min(4,Math.max(1,Math.round(Math.log10(r.Nl+1)))); for(var j=0;j<nb;j++){ var q=pos(); bub.push({r:q[0],th:q[1],t:(performance.now()-t0)/1000+j*.8}); } }
         ring=r.d<1e5?Math.max(.012,r.d/5e4):0; } };
   })();
   sync(); upd();
@@ -389,7 +409,9 @@ function Megabit(){
     $('mb-yl').textContent='шкала логарифмическая';
   }
   (function(){ var lg=el('div','mb-leg'); [['учёные: ×2 за 10 лет',''],['журналы: ×2 за 15','7 5'],['открытия: ×2 за 30','2 4'],['статьи на деле: ~4% в год','f']].forEach(function(x){ var sp=el('span'); var sv=mk('svg',{viewBox:'0 0 28 8'}); var ln=mk('line',{x1:1,x2:27,y1:4,y2:4},sv); if(x[1]==='f'){ ln.setAttribute('stroke-width',4); ln.setAttribute('stroke-opacity',.35); } else if(x[1]) ln.setAttribute('stroke-dasharray',x[1]); sp.appendChild(sv); sp.appendChild(document.createTextNode(x[0])); lg.appendChild(sp); }); svg.parentNode.insertBefore(lg,svg.nextSibling); })();
-  yr.oninput=drawC; drawC(); window.addEventListener('resize',drawC);
+  yr.oninput=drawC; window.addEventListener('resize',drawC);
+  (function(){ var t0=performance.now(), from=1964, to=+yr.value; if(matchMedia('(prefers-reduced-motion: reduce)').matches){ drawC(); return; }
+    (function f(){ var x=Math.min(1,(performance.now()-t0)/2600), e=1-Math.pow(1-x,3); yr.value=Math.round(from+(to-from)*e); drawC(); if(x<1) requestAnimationFrame(f); })(); })();
   var n=$('mb-notes');
   n.appendChild(quote('число открытий удваивается за каждые тридцать, а число ученых – уже за каждые десять лет.','4b'));
   n.appendChild(note('reading','Из этих двух чисел следует, что отдача на одного учёного падает вдвое примерно за 15 лет. Лем пишет это словами, а не формулой: «достижение предела информационной емкости науки означает существенное уменьшение вероятности совершения открытий».'));
@@ -420,11 +442,16 @@ function Lottery(){
     c.fillStyle=ink; c.globalAlpha=.08; c.fillRect(0,0,bought*cw,h); c.globalAlpha=1;
     if(res) res.forEach(function(r){ c.fillStyle=ink; c.globalAlpha=r.hit?1:.35; c.beginPath(); c.arc((r.x+.5)*cw,(r.y+.5)*ch,Math.max(1.6,Math.min(cw,ch)*.42),0,7); c.fill(); });
     c.globalAlpha=1; c.strokeStyle=ink; c.lineWidth=1; c.beginPath(); c.moveTo(bought*cw,0); c.lineTo(bought*cw,h); c.stroke(); }
-  $('lot-go').onclick=function(){ var n=W(), res=[], hits=0, b=Math.round(f()*100);
-    for(var i=0;i<n;i++){ var x=Math.floor(Math.random()*100), y=Math.floor(Math.random()*36); var hit=x<b; if(hit) hits++; res.push({x:x,y:y,hit:hit}); }
-    last=res; drawG(res); var p=out.querySelector('.draw')||el('p','draw'); p.textContent='Вытянуто: '+hits+' из '+n+' выигрышей попали в купленную часть.'+(hits===0?' Ничего. Наука, урезанная наполовину, пропустила всё.':''); out.prepend(p); };
+  var anim=0;
+  $('lot-go').onclick=function(){ var n=W(), res=[], b=Math.round(f()*100); cancelAnimationFrame(anim);
+    for(var i=0;i<n;i++){ var x=Math.floor(Math.random()*100), y=Math.floor(Math.random()*36); res.push({x:x,y:y,hit:x<b}); }
+    var p=out.querySelector('.draw')||el('p','draw'); out.prepend(p); var t0=performance.now(), dur=Math.min(2200,600+n*4);
+    (function step(){ var x=Math.min(1,(performance.now()-t0)/dur), k=Math.ceil(n*x), part=res.slice(0,k), hits=part.filter(function(r){ return r.hit; }).length;
+      last=part; drawG(part); p.textContent=(x<1?'Тянем… ':'Вытянуто: ')+hits+' из '+k+' выигрышей попали в купленную часть.'+(x>=1&&hits===0?' Ничего. Урезанная наука пропустила всё.':'');
+      if(x<1) anim=requestAnimationFrame(step); })(); };
   fI.oninput=upd; wI.oninput=upd; window.addEventListener('resize',function(){ drawG(last); }); upd();
 }
 
 route();
+if(window.PhScene&&$('hub-cv')){ var HS=PhScene($('hub-cv')); HS.scene('street',{man:true,flick:true}); HS.mode('lag'); var ht=0; setInterval(function(){ ht+=.7; HS.gaze.x=.5+.35*Math.sin(ht); HS.gaze.y=.55+.2*Math.cos(ht*.7); },700); }
 })();

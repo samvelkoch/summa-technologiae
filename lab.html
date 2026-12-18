@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;1,500&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="style.css?v=1">
 <link rel="stylesheet" href="summa.css?v=8">
-<link rel="stylesheet" href="lab.css?v=1">
+<link rel="stylesheet" href="lab.css?v=3">
 </head>
 <body>
 <header class="top">
@@ -43,6 +43,7 @@
         <header><h2>Опыты</h2><p class="lead big">Лем не предсказывал, а ставил мысленные эксперименты. Здесь их можно поставить самому: сыграть против машины, которая подделывает мир, и пересчитать его цифры.</p></header>
         <div class="lab-cards">
           <a class="lab-card hero" href="#phantomat">
+            <canvas class="lc-cv" id="hub-cv" aria-hidden="true"></canvas>
             <span class="lc-k">Игра · гл. 6</span>
             <b>Фантомат</b>
             <span>Сеанс окончен, техник снимает электроды. Ты выходишь на улицу. Это реальность или продолжение спектакля? У тебя один день и несколько проверок, а машина учится на каждой.</span>
@@ -70,18 +71,24 @@
     <div class="wrap">
       <p class="back"><a href="#">← Все опыты</a></p>
       <div class="ph" id="ph">
-        <div class="ph-top">
-          <span class="ph-clock" id="ph-clock"></span>
-          <span class="ph-lvl" id="ph-lvl"></span>
-          <button type="button" class="ph-snd" id="ph-snd" aria-pressed="false" title="Звук">звук: выкл</button>
+        <div class="ph-vis">
+          <canvas id="ph-cv" aria-label="Мир вокруг тебя. Веди пальцем, чтобы смотреть"></canvas>
+          <div class="ph-hud">
+            <div class="ph-top">
+              <span class="ph-clock" id="ph-clock"></span>
+              <span class="ph-lvl" id="ph-lvl"></span>
+              <button type="button" class="ph-snd" id="ph-snd" aria-pressed="false" title="Звук">звук: выкл</button>
+            </div>
+            <div class="ph-meter" id="ph-meter" hidden>
+              <div class="pm-scale"><span>реальность</span><b id="pm-pc"></b><span>спектакль</span></div>
+              <div class="pm-track"><i class="pm-needle" id="pm-needle"></i></div>
+            </div>
+          </div>
         </div>
-        <div class="ph-meter" id="ph-meter" hidden>
-          <div class="pm-scale"><span>реальность</span><span>спектакль</span></div>
-          <div class="pm-track"><i class="pm-needle" id="pm-needle"></i></div>
-          <p class="pm-val" id="pm-val"></p>
+        <div class="ph-body">
+          <div class="ph-text" id="ph-text" aria-live="polite"></div>
+          <div class="ph-acts" id="ph-acts"></div>
         </div>
-        <div class="ph-text" id="ph-text" aria-live="polite"></div>
-        <div class="ph-acts" id="ph-acts"></div>
       </div>
     </div>
   </section>
@@ -94,7 +101,7 @@
         <header><p class="eyebrow">Опыт · гл. 3 «Космические цивилизации»</p><h2>Молчание Вселенной</h2>
           <p class="lead">В 1964 году Лем пересказывает расчёты фон Хорнера, Шкловского и Брэйсуэлла: чем короче живут цивилизации, тем дальше они друг от друга и тем понятнее тишина. А потом задаёт вопрос, на который нет ответа до сих пор.</p></header>
         <div class="si">
-          <div class="si-stage"><canvas id="si-cv" aria-label="Галактика: точки — цивилизации, живущие сейчас"></canvas><p class="si-cap" id="si-cap"></p></div>
+          <div class="si-stage"><canvas id="si-cv" aria-label="Галактика: точки — цивилизации, живущие сейчас"></canvas><div class="si-big" id="si-big" aria-live="polite"></div><p class="si-cap" id="si-cap"></p></div>
           <div class="si-side">
             <div class="chips si-hyp" id="si-hyp" role="group" aria-label="Гипотезы Лема"></div>
             <div class="si-ctl" id="si-ctl"></div>
@@ -133,6 +140,7 @@
 <footer class="foot"><div class="wrap"><a href="index.html">Спутник к книге</a> · <a href="method.html">Как это сделано?</a> · <a href="https://github.com/samvelkoch/summa-technologiae">Код на GitHub</a></div></footer>
 
 <script src="theme.js?v=1"></script>
-<script src="lab.js?v=2" defer></script>
+<script src="phscene.js?v=2" defer></script>
+<script src="lab.js?v=4" defer></script>
 </body>
 </html>
