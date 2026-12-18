@@ -14,6 +14,7 @@
 | `theme.js` | Темы оформления, выбор в `localStorage` |
 | `app.js` | Рендер из `data.json`, маршруты `#book`, `#s-6a`, `#t-phantomatics`, `#f-vr`, `#p-wiener`, `#terms`, `#forecast`, `#ideas`, `#people`, `#quotes`, `#world` |
 | `data.json` | Весь контент |
+| `lab.html`, `lab.js`, `lab.css` | «Опыты»: игра «Фантомат» (гл. 6), «Молчание Вселенной» (гл. 3), «Мегабитовая бомба» и «Лотерея науки» (гл. 4). Тексты и цитаты прямо в `lab.js`, у каждой цитаты id раздела. Маршруты `lab.html#phantomat`, `#silence`, `#megabit` |
 | `tools/fetch_images.py` | Скачивает картинки (GitHub Actions) |
 
 ## data.json
