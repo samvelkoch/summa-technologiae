@@ -82,7 +82,7 @@ function Tank(cv){
   function frame(now){ requestAnimationFrame(frame); if(!W||cv.offsetParent===null){ last=now; return; } var dt=Math.min(.05,(now-last)/1000); last=now;
     if(!drag&&!CALM) yaw+=spin*dt; cam();
     var hold=0;
-    if(state==='run'){ front=Math.min(stop,(now-t0)/dur); hold=Math.max(0,(now-t0-dur*stop)/900); if(hold>=1){ state='rest'; var f=done; done=null; if(f) f(); hold=1; } } else if(state==='rest') hold=1;
+    if(state==='run'){ front=Math.max(0,Math.min(stop,(now-t0)/dur)); hold=Math.max(0,(now-t0-dur*stop)/900); if(hold>=1){ state='rest'; var f=done; done=null; if(f) f(); hold=1; } } else if(state==='rest') hold=1;
     ctx.setTransform(dpr,0,0,dpr,0,0); ctx.globalAlpha=1; ctx.fillStyle=bg; ctx.fillRect(0,0,W,H); ctx.lineJoin='round';
     /* стекло */
     ctx.strokeStyle=ink; ctx.lineWidth=1; ctx.globalAlpha=.4; ring(-.03,1.04); ctx.stroke(); ring(1.03,1.04); ctx.stroke();
