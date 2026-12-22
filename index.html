@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;1,500&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="style.css?v=1">
-<link rel="stylesheet" href="summa.css?v=8">
+<link rel="stylesheet" href="summa.css?v=9">
 </head>
 <body>
 <header class="top">
@@ -44,7 +44,7 @@
       <div class="block intro">
         <p class="lead big">Самая смелая нефантастическая книга Лема: о будущем цивилизации, которое он не предсказывает, а очерчивает. Виртуальная реальность, машины-«чёрные ящики», информационный взрыв, генная перестройка человека — за полвека до того, как это стало новостями.</p>
         <div class="stats" id="stats"></div>
-        <a class="lab-teaser" href="lab.html#phantomat"><span class="lc-k">Новое · Опыты</span><b>Фантомат: выберись из иллюзии</b><span>Игра по шестой главе. Сеанс окончен, ты выходишь на улицу. Это реальность? Проверь, пока машина не научилась.</span></a>
+        <a class="lab-teaser" href="lab.html#farm"><span class="lc-k">Новое · Опыты</span><b>Инфоферма: вырасти теорию</b><span>Опыт по седьмой главе. В резервуаре 400 случайных теорий и сито из фактов. Посмотри, выживет ли хоть одна.</span></a>
       </div>
       <div class="block">
         <header><h2>Логика книги</h2><p class="lead">Восемь глав складываются в одну цепочку рассуждений.</p></header>
@@ -53,6 +53,10 @@
       <div class="block">
         <header><h2>Оглавление</h2><p class="lead">Каждый раздел: суть в одной фразе, краткий пересказ, понятия, люди, цитаты и что из этого сбылось.</p></header>
         <div id="toc"></div>
+      </div>
+      <div class="block">
+        <header><h2>Примечания Лема</h2><p class="lead">Шестнадцать отступлений, которые он вынес в конец книги: от марсианина в пробке до пятисот психологов.</p></header>
+        <div class="card chap"><ol class="slist nlist" id="notes-list"></ol></div>
       </div>
     </div>
   </section>
@@ -72,6 +76,9 @@
         <p class="thesis" id="s-thesis"></p>
       </div>
       <div class="block"><ul class="summary" id="s-summary"></ul></div>
+      <div class="block" id="s-lab" hidden><a class="lab-teaser" href="lab.html#farm"><span class="lc-k">Опыт</span><b>Инфоферма</b><span>Резервуар из этого раздела, живьём: 400 теорий, сито и поколение за поколением.</span></a></div>
+      <div class="block" id="s-d-block" hidden><header><h3>Подробно: ход мысли</h3></header><ol class="deep" id="s-deep"></ol></div>
+      <div class="block" id="s-n-block" hidden><header><h3 id="s-n-title">Примечание Лема</h3></header><div class="flist" id="s-notes"></div></div>
       <div class="block" id="s-t-block"><header><h3>Понятия</h3></header><div class="tlist" id="s-terms"></div></div>
       <div class="block" id="s-f-block"><header><h3>Что из этого сбылось</h3><p class="lead"><span class="kind fact">Факт</span> о сегодняшнем дне отдельно от <span class="kind reading">Трактовки</span>.</p></header><div class="flist" id="s-fore"></div></div>
       <div class="block" id="s-q-block"><header><h3>Цитаты</h3></header><div class="quotes" id="s-quotes"></div></div>
@@ -114,7 +121,7 @@
         <div id="idea-focus">
         <div class="idea-chips fo-all" id="idea-chips" role="group" aria-label="Все идеи"></div>
         <div class="idea-wrap fo-stage">
-          <svg id="idea-svg" viewBox="-90 -10 540 380" role="img" aria-label="Выбранная идея и её связи"></svg>
+          <svg id="idea-svg" viewBox="-102 -10 564 380" role="img" aria-label="Выбранная идея и её связи"></svg>
           <div class="fo-crumbs" id="idea-crumbs"></div>
           <div class="legend idea-legend"><span class="lg-l">усиливает</span><span class="lg-t">спорит</span></div>
         </div>
@@ -162,6 +169,6 @@
 <footer class="foot"><div class="wrap"><a href="method.html">Как это сделано?</a> · <a href="https://github.com/samvelkoch/summa-technologiae">Код на GitHub</a></div></footer>
 
 <script src="theme.js?v=1"></script>
-<script src="app.js?v=6" defer></script>
+<script src="app.js?v=7" defer></script>
 </body>
 </html>

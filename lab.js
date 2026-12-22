@@ -14,17 +14,28 @@ function quote(t,sec,label){ var f=el('figure','lq'); f.appendChild(el('blockquo
 function note(kind,txt){ var p=el('p','ln'); var k=el('span','kind '+kind,kind==='fact'?'Факт':'Трактовка'); p.appendChild(k); p.appendChild(document.createTextNode(' '+txt)); return p; }
 
 /* ---------------- маршруты ---------------- */
-var VIEWS=['hub','phantomat','silence','megabit'], INIT={};
+var VIEWS=['hub','phantomat','silence','megabit','farm'], INIT={};
 function route(){
   var h=(location.hash||'').slice(1); if(VIEWS.indexOf(h)<0) h='hub';
   VIEWS.forEach(function(v){ $('v-'+v).hidden=v!==h; });
-  if(!INIT[h]){ INIT[h]=1; if(h==='phantomat') Phantomat(); if(h==='silence') Silence(); if(h==='megabit') Megabit(); }
+  if(!INIT[h]){ INIT[h]=1; if(h==='phantomat') Phantomat(); if(h==='silence') Silence(); if(h==='megabit') Megabit(); if(h==='farm') window.Farm({el:el,$:$,notes:farmNotes()}); }
+  if(h==='farm') window.__faResize(); else if(window.__faPause) window.__faPause();
   if(h==='silence'&&window.__siResize) window.__siResize();
   if(h!=='phantomat'&&window.__phMute) window.__phMute();
   document.body.classList.toggle('game',h==='phantomat');
   window.scrollTo(0,0);
 }
 window.addEventListener('hashchange',route);
+
+/* Инфоферма: сама модель и сцена в farm.js, здесь цитаты и заметки */
+function farmNotes(){ return [
+  quote('Осаждаются все частицы, которые правильно предсказывали явление, поскольку их молекулярная структура «согласуется» с молекулярной структурой ловушки на частицах, высылаемых «ситом».','7b'),
+  note('fact','Второй круг тоже из книги: новое поколение игнорирует часть параметров, а сита отсеивают тех, кто выбросил важное. Когда строение выживших почти одинаково, теория, по словам Лема, «выкристаллизовалась».'),
+  note('fact','Это настоящий отбор, а не мультфильм: 400 теорий, у каждой до девяти параметров, на экране 120 из них. Упрощение наше: потомство дают и те, кто прошёл не все сита, иначе первый же посев вымирал бы.'),
+  note('reading','Веер под последним ситом сегодня назвали бы переобучением, а второй круг — отбором признаков. Генетические алгоритмы Джон Холланд описал в 1975 году, через одиннадцать лет после «Суммы».'),
+  quote('Молекулы свободны от ограничений формальных математических систем – они могут смоделировать поведение трех, пяти или шести гравитирующих тел, что математически невыполнимо (по крайней мере строгим путем).','7b'),
+  quote('Мы тоже не знаем ни того, как создать «информационные носители», ни того, где найти материал для этой цели.','7b')
+]; }
 
 /* ======================================================================
    ФАНТОМАТ
@@ -388,12 +399,12 @@ function Megabit(){
   var Y0=1964, Y1=2064, MAXV=Math.pow(2,10);
   function E(T,y){ return Math.pow(2,(y-Y0)/T); }
   function mk(n,a,p){ var e=document.createElementNS(NS,n); for(var k in a) e.setAttribute(k,a[k]); if(p) p.appendChild(e); return e; }
-  function drawC(){ var y=+yr.value; svg.textContent=''; var w=Math.round(Math.max(320,Math.min(640,svg.getBoundingClientRect().width||600))),h=Math.round(w*.62),l=40,r=20,t=12,b=24; svg.setAttribute('viewBox','0 0 '+w+' '+h);
+  function drawC(){ var y=+yr.value; svg.textContent=''; var w=Math.round(Math.max(320,Math.min(640,svg.getBoundingClientRect().width||600))),h=Math.round(w*.62),l=40,r=20,t=24,b=24; svg.setAttribute('viewBox','0 0 '+w+' '+h);
     function X(v){ return l+(v-Y0)/(Y1-Y0)*(w-l-r); } function Yv(v){ return h-b-Math.log2(v)/10*(h-t-b); }
     [1,4,16,64,256,1024].forEach(function(v){ mk('line',{x1:l,x2:w-r,y1:Yv(v),y2:Yv(v),class:'gr'},svg); var tx=mk('text',{x:l-6,y:Yv(v)+4,'text-anchor':'end',class:'ax'},svg); tx.textContent='×'+v; });
     [1964,1984,2004,2024,2044,2064].forEach(function(v){ var tx=mk('text',{x:X(v),y:h-6,'text-anchor':'middle',class:'ax'},svg); tx.textContent=v; });
     mk('rect',{x:X(1994),y:t,width:X(2034)-X(1994),height:h-t-b,class:'band'},svg);
-    var bt=mk('text',{x:X(2014),y:t+14,'text-anchor':'middle',class:'ax'},svg); bt.textContent='перелом по Лему';
+    var bt=mk('text',{x:X(2014),y:t-8,'text-anchor':'middle',class:'ax'},svg); bt.textContent='перелом по Лему';
     LINES.forEach(function(L){ var pts=[]; for(var v=Y0;v<=Y1;v+=1){ var val=E(L.T,v); if(val>MAXV) break; pts.push(X(v).toFixed(1)+','+Yv(val).toFixed(1)); } mk('polyline',{points:pts.join(' '),class:'ln '+L.c},svg);
       });
     /* факт: публикации ~4% в год (удвоение ~17 лет) */

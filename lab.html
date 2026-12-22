@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Опыты · «Сумма технологии»</title>
-<meta name="description" content="Игра и опыты по «Сумме технологии» Лема: выберись из фантомата, посчитай молчание Вселенной, проверь мегабитовую бомбу.">
+<meta name="description" content="Игра и опыты по «Сумме технологии» Лема: выберись из фантомата, посчитай молчание Вселенной, проверь мегабитовую бомбу, вырасти теорию на инфоферме.">
 <meta name="theme-color" content="#f5f5f5">
 <script>(function(){var m='light';try{m=localStorage.getItem('sum-theme-mode')||'light';}catch(e){}if(m!=='auto')document.documentElement.setAttribute('data-theme',m);})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;1,500&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="style.css?v=1">
 <link rel="stylesheet" href="summa.css?v=8">
-<link rel="stylesheet" href="lab.css?v=3">
+<link rel="stylesheet" href="lab.css?v=4">
 </head>
 <body>
 <header class="top">
@@ -59,6 +59,12 @@
             <span class="lc-k">Опыт · гл. 4</span>
             <b>Мегабитовая бомба</b>
             <span>Учёных всё больше, открытий на каждого всё меньше. Цифры Лема против данных XXI века и его «лотерея науки».</span>
+            <span class="lc-go">Открыть →</span>
+          </a>
+          <a class="lab-card" href="#farm">
+            <span class="lc-k">Опыт · гл. 7</span>
+            <b>Инфоферма</b>
+            <span>Знание без учёных: теории растут в резервуаре, сито оставляет те, что угадали явление. Вырасти закон природы сам.</span>
             <span class="lc-go">Открыть →</span>
           </a>
         </div>
@@ -136,11 +142,35 @@
       </div>
     </div>
   </section>
+
+  <!-- ИНФОФЕРМА -->
+  <section class="view" id="v-farm" data-view="farm" hidden>
+    <div class="wrap">
+      <p class="back"><a href="#">← Все опыты</a></p>
+      <div class="block">
+        <header><p class="eyebrow">Опыт · гл. 7 «Сотворение миров»</p><h2>Инфоферма</h2>
+          <p class="lead">Лем предлагает добывать знание без учёных: в резервуаре растут молекулы, каждая из которых — теория. Сито пропускает те, что верно предсказали явление. Поколение за поколением.</p></header>
+        <div class="si fa">
+          <div class="si-stage"><canvas id="fa-cv" role="img" aria-label="Стеклянный резервуар с ситами: яркая нить — явление, тонкие цепи — растущие теории. Проведи, чтобы повернуть"></canvas><div class="si-big" id="fa-big"></div></div>
+          <div class="si-side">
+            <div class="fa-btns"><button type="button" class="fa-b main" id="fa-go">Пустить молекулы</button><button type="button" class="fa-b" id="fa-two" hidden>Второй круг: отбросить лишнее</button></div>
+            <label class="rng"><span>Отверстие сита: <b id="fa-rv"></b></span><input type="range" id="fa-r" min="0" max="100" value="20"></label>
+            <div class="si-out" id="fa-out" aria-live="polite"></div>
+            <div class="fa-g"><span>Какие параметры остались в теориях</span><div class="fa-genes" id="fa-genes" aria-hidden="true"></div></div>
+            <div class="chips si-hyp" id="fa-ph" role="group" aria-label="Явление"></div>
+            <p class="muted fa-pd"><span id="fa-pd"></span> <button type="button" class="fa-re" id="fa-reset">Начать заново</button></p>
+          </div>
+        </div>
+        <div class="lab-notes" id="fa-notes"></div>
+      </div>
+    </div>
+  </section>
 </main>
 <footer class="foot"><div class="wrap"><a href="index.html">Спутник к книге</a> · <a href="method.html">Как это сделано?</a> · <a href="https://github.com/samvelkoch/summa-technologiae">Код на GitHub</a></div></footer>
 
 <script src="theme.js?v=1"></script>
 <script src="phscene.js?v=2" defer></script>
-<script src="lab.js?v=4" defer></script>
+<script src="farm.js?v=1" defer></script>
+<script src="lab.js?v=5" defer></script>
 </body>
 </html>
