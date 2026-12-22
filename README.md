@@ -15,15 +15,17 @@
 | `app.js` | Рендер из `data.json`, маршруты `#book`, `#s-6a`, `#t-phantomatics`, `#f-vr`, `#p-wiener`, `#terms`, `#forecast`, `#ideas`, `#people`, `#quotes`, `#world` |
 | `data.json` | Весь контент |
 | `phscene.js` | Рисованный мир «Фантомата»: сцены (улица, комната, кабинет, салон, экскурсии) на canvas, дизеринг в два тона темы, режимы машины `real / crude / lag / subtle` (вне взгляда каркас или рябь) |
-| `lab.html`, `lab.js`, `lab.css` | «Опыты»: игра «Фантомат» (гл. 6), «Молчание Вселенной» (гл. 3), «Мегабитовая бомба» и «Лотерея науки» (гл. 4). Тексты и цитаты прямо в `lab.js`, у каждой цитаты id раздела. Маршруты `lab.html#phantomat`, `#silence`, `#megabit` |
+| `lab.html`, `lab.js`, `lab.css` | «Опыты»: игра «Фантомат» (гл. 6), «Молчание Вселенной» (гл. 3), «Мегабитовая бомба» и «Лотерея науки» (гл. 4). Тексты и цитаты прямо в `lab.js`, у каждой цитаты id раздела. Маршруты `lab.html#phantomat`, `#silence`, `#megabit`, `#farm` |
+| `farm.js` | «Инфоферма» (гл. 7): модель отбора теорий `FarmSim` и рисунок резервуара на canvas |
 | `tools/fetch_images.py` | Скачивает картинки (GitHub Actions) |
 
 ## data.json
 
 - `chapters` — 8 глав + предисловия (`n: 0`) и заключение (`n: 9`).
-- `sections` — 73 раздела: `id` (`6a`, `pre-2`, `z1`), `ch`, `title`, `thesis`, `summary[]`, `terms[]`, `people[]`, `src` (номер файла текста).
+- `sections` — 72 раздела: `id` (`6a`, `pre-2`, `z1`), `ch`, `title`, `thesis`, `summary[]`, `terms[]`, `people[]`, `src` (номер файла текста), необязательное `deep[]` — подробный разбор: `{h, p, q?}`.
+- `notes` — 16 примечаний Лема: `n` (римская цифра), `sec`, `h`, `p`, `q?`, `reading?`; маршрут `#n-XIII`.
 - `terms` — понятия: `def`, `secs[]`, `re` (регулярка для автоссылок), `today`, `lem` (слово Лема).
-- `forecasts` — `lem` (что у Лема), `now` (факт), `reading` (трактовка), `status`: `yes | part | open | no`.
+- `forecasts` — `lem` (что у Лема), `now` (факт), `reading` (трактовка), `status`: `yes | part | open | no`, `src[]` — источники факта `{t, u}`.
 - `people`, `quotes`, `themes`, `world` (разделы «Эпохи», у пунктов `kind: fact | reading`), `ideas` (узлы, связи `+`/`-`, `flow` — логика книги).
 - Картинки: `img: {wiki: "en:Title", cap}` — Action подставит `src`, `full`, `page`.
 
