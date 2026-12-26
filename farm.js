@@ -104,7 +104,7 @@ function Tank(cv){
     ctx.strokeStyle=ink; ctx.lineCap='round'; [[9,.1],[5,.18],[2.6,1]].forEach(function(w){ ctx.lineWidth=w[0]; ctx.globalAlpha=w[1]; path(truth,upto); ctx.stroke(); }); ctx.lineCap='butt';
     if(state!=='idle'&&n>known){ var e=truth[Math.floor(n)], q=P(e[0],n/ST,e[1]); ctx.globalAlpha=1; ctx.beginPath(); ctx.arc(q[0],q[1],4,0,7); ctx.fill(); }
     /* граница отбора */
-    var y=P(0,.86,0)[1]; ctx.globalAlpha=.7; ctx.fillStyle=ink; ctx.font='500 11px JetBrains Mono, monospace'; ctx.fillText('дальше',14,y); ctx.fillText('сит нет',14,y+15);
+    var y=P(0,.86,0)[1]; ctx.globalAlpha=.7; ctx.fillStyle=ink; ctx.font='500 11px Golos Text, sans-serif'; ctx.fillText('дальше',14,y); ctx.fillText('сит нет',14,y+15);
   }
   cv.addEventListener('pointerdown',function(e){ drag=[e.clientX,yaw]; cv.setPointerCapture(e.pointerId); });
   cv.addEventListener('pointermove',function(e){ if(drag) yaw=drag[1]+(e.clientX-drag[0])*.011; });
@@ -131,13 +131,13 @@ window.Farm=function(h){
   function sieve(){ S.r=rad(); tank.radius(S.r); $('fa-rv').textContent=+rI.value<30?'широкое':+rI.value<65?'среднее':+rI.value<88?'узкое':'игольное ушко'; }
   function choose(id){ phen=id; on=false; busy=false; first=st=null; S.phenomenon(id); sieve(); tank.clear(S.truth); Array.prototype.forEach.call(hb.children,function(b){ b.setAttribute('aria-pressed',b.dataset.id===id); }); $('fa-pd').textContent=cur().d; show(); }
   function step(){ if(busy||!on) return; busy=true; sieve(); var s=S.judge(), run=S; tank.run(S,S.gen<4?4200:1700,function(){ if(run!==S||!busy) return; busy=false; st=s; if(S.round===1&&s.pass) first=s; var ok=S.breed(); if(!ok){ on=false; st.dead=true; } show(); if(on) step(); }); hud(s); }
-  function hud(s){ $('fa-big').textContent=''; var b=$('fa-big'); b.appendChild(el('b',null,s?String(s.gen):'0')); b.appendChild(el('span',null,s?'поколение · круг '+s.round:'резервуар полон')); }
+  function hud(s){ $('fa-big').textContent=''; var b=$('fa-big'); b.appendChild(el('b',null,s?String(s.gen):'0')); b.appendChild(el('span',null,s?'поколение, круг '+s.round:'резервуар полон')); }
   function cell(k,v,sub){ var p=el('div','so'); p.appendChild(el('span',null,k)); p.appendChild(el('b',null,v)); if(sub) p.appendChild(el('small',null,sub)); out.appendChild(p); }
   function show(){ go.textContent=on?'Пауза':st&&st.dead?'Засеять заново':S.gen?'Растить дальше':'Пустить молекулы'; two.hidden=!(first&&S.round===1&&first.pass>=20); if(!S.gen) hud(null); out.textContent='';
     var p=st&&st.pass;
-    cell('Прошли все сита',st?p+' из '+S.N:'—');
-    cell('Параметров в теории',p?String(st.genes):'—','из '+K.GENES+' возможных');
-    cell('Промах за последним ситом',p?pct(st.miss):'—',S.round===2&&first?'в первом круге было '+pct(first.miss):'доля ширины резервуара');
+    if(st) cell('Прошли все сита',p+' из '+S.N);
+    if(p) cell('Параметров в теории',String(st.genes),'из '+K.GENES+' возможных');
+    if(p) cell('Промах за последним ситом',pct(st.miss),S.round===2&&first?'в первом круге было '+pct(first.miss):'доля ширины резервуара');
     var v=el('p','verdict'); v.textContent=say(); if(p&&S.round===2&&st.miss<.17){ v.className='verdict loud'; } out.appendChild(v);
     var gs=$('fa-genes'); gs.textContent=''; for(var i=0;i<K.GENES;i++){ var u=p?st.use[i]:S.gen?0:1, c=el('i'); c.style.setProperty('--u',u.toFixed(2)); gs.appendChild(c); } }
   function say(){

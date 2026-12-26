@@ -16,16 +16,21 @@ function start(D){
   var IDEA={}; D.ideas.nodes.forEach(function(n){ IDEA[n.id]=n; });
   var PICK=function(){}, IREDRAW=function(){};
   function dot(k){ return el('i','dot d-'+k); }
-  function foreBoard(box,onPick){ var order={yes:0,part:1,open:2,no:3}; var groups=Object.keys(D.ideas.groups);
+  function foreBoard(box){ var order={yes:0,part:1,open:2,no:3}; var groups=Object.keys(D.ideas.groups);
     groups.forEach(function(g){ D.ideas.nodes.filter(function(n){ return n.g===g; }).forEach(function(n){ var fs=D.forecasts.filter(function(f){ return f.idea===n.id; }).sort(function(a,b){ return order[a.status]-order[b.status]; }); if(!fs.length) return;
       var row=el('div','fb-row'); var nm=link('#i-'+n.id,n.name,'fb-i'); row.appendChild(nm); var gl=el('div','fb-g');
-      fs.forEach(function(f){ var a=link('#f-'+f.id,'','fb-d'); a.appendChild(dot(f.status)); a.title=f.title+' — '+ST[f.status]; a.setAttribute('aria-label',f.title+', '+ST[f.status]); if(onPick) a.onclick=function(e){ onPick(e,f); }; gl.appendChild(a); }); row.appendChild(gl); box.appendChild(row); }); });
+      fs.forEach(function(f){ var a=link('#f-'+f.id,'','fb-d'); a.appendChild(dot(f.status)); a.title=f.title+' — '+ST[f.status]; a.setAttribute('aria-label',f.title+', '+ST[f.status]); gl.appendChild(a); }); row.appendChild(gl); box.appendChild(row); }); });
     var lg=el('p','fb-lg muted'); Object.keys(ST).forEach(function(k){ var sp=el('span'); sp.appendChild(dot(k)); sp.appendChild(document.createTextNode(' '+ST[k])); lg.appendChild(sp); }); box.appendChild(lg); }
+  function cap(t){ return t.charAt(0).toUpperCase()+t.slice(1); }
+  function setHash(h){ if(location.hash!==h) history.replaceState(null,'',h); }
+  function press(box,b){ Array.prototype.forEach.call(box.children,function(c){ c.setAttribute('aria-pressed',c===b?'true':'false'); }); }
+  function plural(n,a,b,c){ var d=n%10, h=n%100; return n+' '+(d===1&&h!==11?a:d>1&&d<5&&(h<12||h>14)?b:c); }
+  var FILT={}; /* фильтры вкладок: #quotes/faith, #forecast/part */
   var ST={yes:'сбылось',part:'отчасти',open:'пока нет',no:'не сбылось'};
 
-  function secLabel(s){ return s.ch===0?'Предисловие':s.ch===9?'Заключение':'Гл. '+s.ch+(s.id.length>1&&/[a-z]$/.test(s.id)?' ('+s.id.slice(-1)+')':''); }
+  function secLabel(s){ return s.ch===0?'Предисловие':s.ch===9?'Заключение':'Раздел '+secShort(s); }
   function secShort(s){ return s.ch===0||s.ch===9?s.title:s.ch+(/[a-z]$/.test(s.id)?s.id.slice(-1):''); }
-  function secLink(id,full){ var s=SID[id]; if(!s) return el('span'); var a=link('#s-'+id,full?(s.ch===0||s.ch===9?s.title:secLabel(s)+' · '+s.title):secShort(s),'chl'); a.title=s.title; return a; }
+  function secLink(id,full){ var s=SID[id]; if(!s) return el('span'); var a=link('#s-'+id,full?(s.ch===0||s.ch===9?s.title:secShort(s)+'. '+s.title):secShort(s),'chl'); a.title=s.title; return a; }
   function secLinks(ids,box){ (ids||[]).forEach(function(id){ box.appendChild(secLink(id)); }); return box; }
   function kind(k){ return el('span','kind '+(k==='fact'?'fact':'reading'),k==='fact'?'Факт':'Трактовка'); }
 
@@ -81,31 +86,31 @@ function start(D){
   }
   function termCard(t,open){
     var d=el('details','card tcard'); d.id='t-'+t.id; if(open) d.open=true;
-    var s=el('summary'); var h=el('h3',null,t.name); if(t.lem){ var b=el('span','lem','Л'); b.title='Слово или идея Лема'; h.appendChild(b); } s.appendChild(h); s.appendChild(el('span','wchev','+')); d.appendChild(s);
-    var body=el('div','tbody'); body.appendChild(el('p',null,t.def));
+    var s=el('summary'); var h=el('h3',null,t.name); s.appendChild(h); s.appendChild(el('span','wchev','+')); d.appendChild(s);
+    var body=el('div','tbody'); body.appendChild(el('p',null,t.def)); if(t.lem) body.appendChild(el('p','muted','Слово или идея Лема'));
     if(t.today){ var p=el('p','today'); p.appendChild(el('b',null,'Сегодня. ')); p.appendChild(document.createTextNode(t.today)); body.appendChild(p); }
     var rel=D.forecasts.filter(function(f){ return f.terms.indexOf(t.id)>-1; });
-    if(rel.length){ var r=el('p','rel'); r.appendChild(el('span','muted','Прогнозы: ')); rel.forEach(function(f,i){ if(i) r.appendChild(document.createTextNode(' · ')); r.appendChild(link('#f-'+f.id,f.title)); }); body.appendChild(r); }
+    if(rel.length){ var r=el('p','rel links'); r.appendChild(el('span','muted','Прогнозы: ')); rel.forEach(function(f){ r.appendChild(link('#f-'+f.id,f.title)); }); body.appendChild(r); }
     var sl=el('div','secl'); sl.appendChild(el('span','muted','Где в книге: ')); secLinks(t.secs,sl); body.appendChild(sl);
     d.appendChild(body); linkify(body,'t'+t.id); return d;
   }
-  function foreCard(f){
-    var c=el('article','card fcard st-'+f.status); c.id='f-'+f.id;
-    var top=el('div','ftop'); top.appendChild(el('span','fst',ST[f.status])); secLinks(f.secs,top); c.appendChild(top);
-    c.appendChild(el('h3',null,f.title));
+  function foreCard(f,open){
+    var d=el('details','card tcard fcard'), s=el('summary'), c=el('div','tbody'); d.id='f-'+f.id; d.open=!!open;
+    s.appendChild(dot(f.status)); s.appendChild(el('h3',null,f.title)); s.appendChild(el('span','fst',cap(ST[f.status]))); s.appendChild(el('span','wchev','+')); d.appendChild(s); d.appendChild(c);
     var l=el('div','fl'); l.appendChild(el('p','who','Лем, 1964')); l.appendChild(el('p',null,f.lem));
     if(f.q){ var bq=el('blockquote','fq'); bq.appendChild(el('p',null,'«'+f.q.t+'»')); var cs=el('p','qc'); cs.appendChild(secLink(f.q.sec)); bq.appendChild(cs); l.appendChild(bq); }
     c.appendChild(l);
     var n=el('div','fn'); var h=el('p','who','Сегодня '); h.appendChild(kind('fact')); n.appendChild(h); n.appendChild(el('p',null,f.now)); c.appendChild(n);
     if(f.reading){ var r=el('div','fr'); var h2=el('p','who',''); h2.appendChild(kind('reading')); r.appendChild(h2); r.appendChild(el('p',null,f.reading)); c.appendChild(r); }
     if(f.idea&&IDEA[f.idea]){ var ip=el('p','rel'); ip.appendChild(el('span','muted','Из идеи: ')); var ia=link('#i-'+f.idea,IDEA[f.idea].name); ip.appendChild(ia); c.appendChild(ip); }
-    if(f.src&&f.src.length){ var sp=el('p','fsrc nolink'); sp.appendChild(el('span','muted',f.src.length>1?'Источники: ':'Источник: ')); f.src.forEach(function(x,i){ if(i) sp.appendChild(document.createTextNode(' · ')); var a=link(x.u,x.t); a.target='_blank'; a.rel='noopener'; sp.appendChild(a); }); c.appendChild(sp); }
-    linkify(c); return c;
+    if(f.src&&f.src.length){ var sp=el('p','fsrc nolink links'); sp.appendChild(el('span','muted',f.src.length>1?'Источники: ':'Источник: ')); f.src.forEach(function(x){ var a=link(x.u,x.t); a.target='_blank'; a.rel='noopener'; sp.appendChild(a); }); c.appendChild(sp); }
+    var sl=el('div','secl'); sl.appendChild(el('span','muted','Где в книге: ')); secLinks(f.secs,sl); c.appendChild(sl);
+    linkify(c); return d;
   }
   function fq(t){ var b=el('blockquote','fq nolink'); b.appendChild(el('p',null,'«'+t.replace(/^«([^»]*)»$/,'$1')+'»')); return b; }
   function noteCard(n){
     var c=el('article','card ncard'); c.id='n-'+n.n;
-    c.appendChild(el('p','eyebrow','Примечание '+n.n)); c.appendChild(el('h3',null,n.h)); c.appendChild(el('p',null,n.p));
+    c.appendChild(el('h3',null,n.n+'. '+n.h)); c.appendChild(el('p',null,n.p));
     if(n.q) c.appendChild(fq(n.q));
     if(n.reading){ var r=el('div','fr'), h=el('p','who'); h.appendChild(kind('reading')); r.appendChild(h); r.appendChild(el('p',null,n.reading)); c.appendChild(r); }
     linkify(c); return c;
@@ -130,19 +135,19 @@ function start(D){
 
   /* ---------- КНИГА ---------- */
   (function(){
-    var st=$('stats'); [[D.chapters.length-2,'глав'],[SEC.length,'разделов'],[D.terms.length,'понятий'],[D.forecasts.length,'прогнозов'],[D.people.length,'людей'],[D.quotes.length,'цитат']].forEach(function(x){ var d=el('div','stat'); d.appendChild(el('b',null,String(x[0]))); d.appendChild(el('span',null,x[1])); st.appendChild(d); });
     var fl=$('flow'); D.ideas.flow.forEach(function(x){ var li=el('li'); var c=CH[x.ch]; var first=SEC.filter(function(s){ return s.ch===x.ch; })[0];
       var a=link('#s-'+first.id,(x.ch===9?'':x.ch+'. ')+c.title,'fl-h'); li.appendChild(a); li.appendChild(el('p',null,x.t)); fl.appendChild(li); });
     var toc=$('toc');
     D.chapters.forEach(function(c){
       var b=el('section','card chap'); b.id='ch-'+c.n; var hd=el('div','chap-h');
-      hd.appendChild(el('span','chn',c.n===0?'·':c.n===9?'∑':String(c.n))); var tt=el('div'); tt.appendChild(el('h3',null,c.title)); tt.appendChild(el('p','muted',c.sub)); hd.appendChild(tt); b.appendChild(hd);
+      if(c.n>0&&c.n<9) hd.appendChild(el('span','chn',String(c.n))); var tt=el('div'); tt.appendChild(el('h3',null,c.title)); tt.appendChild(el('p','muted',c.sub)); hd.appendChild(tt); b.appendChild(hd);
       b.appendChild(el('p','chs',c.short));
-      var ul=el('ol','slist'); SEC.filter(function(s){ return s.ch===c.n; }).forEach(function(s){ var li=el('li'); var a=link('#s-'+s.id,null,'srow');
+      var ss=SEC.filter(function(s){ return s.ch===c.n; }), dt=el('details','toc-more'), sm=el('summary',null,plural(ss.length,'раздел','раздела','разделов')); sm.appendChild(el('span','wchev','+')); dt.appendChild(sm);
+      var ul=el('ol','slist'); ss.forEach(function(s){ var li=el('li'); var a=link('#s-'+s.id,null,'srow');
         var lt=/[a-z]$/.test(s.id)&&c.n>0&&c.n<9?s.id.slice(-1):''; a.appendChild(el('span','sl',lt)); var tx=el('span','st2'); tx.appendChild(el('b',null,s.title)); tx.appendChild(el('span',null,s.thesis)); a.appendChild(tx); li.appendChild(a); ul.appendChild(li); });
-      b.appendChild(ul); toc.appendChild(b);
+      dt.appendChild(ul); b.appendChild(dt); toc.appendChild(b);
     });
-    var nl=$('notes-list'); D.notes.forEach(function(n){ var li=el('li'), a=link('#n-'+n.n,null,'srow'); a.appendChild(el('span','sl',n.n)); var tx=el('span','st2'); tx.appendChild(el('b',null,n.h)); tx.appendChild(el('span',null,secLabel(SID[n.sec])+' · '+SID[n.sec].title)); a.appendChild(tx); li.appendChild(a); nl.appendChild(li); });
+    var nl=$('notes-list'); D.notes.forEach(function(n){ var li=el('li'), a=link('#n-'+n.n,null,'srow'); a.appendChild(el('span','sl',n.n)); var tx=el('span','st2'); tx.appendChild(el('b',null,n.h)); tx.appendChild(el('span',null,'К разделу «'+SID[n.sec].title+'»')); a.appendChild(tx); li.appendChild(a); nl.appendChild(li); });
   })();
 
   /* ---------- РАЗДЕЛ ---------- */
@@ -157,17 +162,16 @@ function start(D){
   $('cp-next').onclick=$('s-next').onclick=function(){ step(1); };
   function renderSec(s){
     curSec=s; LS.set('sum-sec',s.id); var c=CH[s.ch];
-    $('cp-label').textContent=secLabel(s)+' · '+s.title;
+    $('cp-label').textContent=(s.ch>0&&s.ch<9?'Глава '+s.ch+'. ':'')+c.title;
     Array.prototype.forEach.call(cpGrid.querySelectorAll('.cp-cell'),function(a){ a.setAttribute('aria-current',a.dataset.id===s.id?'true':'false'); });
     $('cp-prev').disabled=$('s-prev').disabled=s.i===0; $('cp-next').disabled=$('s-next').disabled=s.i===SEC.length-1;
-    $('s-eyebrow').textContent=(s.ch>0&&s.ch<9?'Глава '+s.ch+' · ':'')+c.title;
     $('s-title').textContent=s.title; $('s-thesis').textContent=s.thesis;
     var ul=$('s-summary'); ul.textContent=''; s.summary.forEach(function(x){ ul.appendChild(el('li',null,x)); }); linkify(ul);
     var db=$('s-deep'); db.textContent=''; (s.deep||[]).forEach(function(x){ var li=el('li'); li.appendChild(el('h4',null,x.h)); li.appendChild(el('p',null,x.p)); if(x.q) li.appendChild(fq(x.q)); db.appendChild(li); }); linkify(db); $('s-d-block').hidden=!s.deep;
     $('s-lab').hidden=s.id!=='7b';
     var nb=$('s-notes'), ns=D.notes.filter(function(n){ return n.sec===s.id; }); nb.textContent=''; ns.forEach(function(n){ nb.appendChild(noteCard(n)); }); $('s-n-block').hidden=!ns.length; $('s-n-title').textContent=ns.length>1?'Примечания Лема':'Примечание Лема';
     var tb=$('s-terms'); tb.textContent=''; s.terms.forEach(function(id){ if(TID[id]) tb.appendChild(termCard(TID[id],false)); }); $('s-t-block').hidden=!s.terms.length;
-    var fs=D.forecasts.filter(function(f){ return f.secs.indexOf(s.id)>-1; }); var fb=$('s-fore'); fb.textContent=''; fs.forEach(function(f){ fb.appendChild(foreCard(f)); }); $('s-f-block').hidden=!fs.length;
+    var fs=D.forecasts.filter(function(f){ return f.secs.indexOf(s.id)>-1; }); var fb=$('s-fore'); fb.textContent=''; fs.forEach(function(f){ fb.appendChild(foreCard(f,true)); }); $('s-f-block').hidden=!fs.length;
     var qs=D.quotes.filter(function(q){ return q.sec===s.id; }); var qb=$('s-quotes'); qb.textContent=''; qs.forEach(function(q){ qb.appendChild(quoteCard(q,false)); }); $('s-q-block').hidden=!qs.length;
     var pb=$('s-people'); pb.textContent=''; var ps=D.people.filter(function(p){ return s.people.indexOf(p.id)>-1||p.secs.indexOf(s.id)>-1; }); ps.forEach(function(p){ pb.appendChild(link('#p-'+p.id,p.name,'chip')); }); $('s-p-block').hidden=!ps.length;
     var wb=$('s-world'); wb.textContent=''; var ws=[]; D.world.forEach(function(w){ w.items.forEach(function(x){ if((x.secs||[]).indexOf(s.id)>-1) ws.push(x); }); }); ws.forEach(function(x){ wb.appendChild(worldRow(x)); }); $('s-w-block').hidden=!ws.length;
@@ -178,11 +182,13 @@ function start(D){
     var list=$('t-list'), q=$('t-q'), chips=$('t-chips'), chf='all', cards={};
     var sorted=D.terms.slice().sort(function(a,b){ return a.name.replace(/[«»]/g,'').localeCompare(b.name.replace(/[«»]/g,''),'ru'); });
     sorted.forEach(function(t){ cards[t.id]=termCard(t,false); list.appendChild(cards[t.id]); });
-    [['all','Все']].concat(D.chapters.filter(function(c){ return c.n>0&&c.n<9; }).map(function(c){ return [String(c.n),c.n+'. '+c.title]; })).forEach(function(x){
+    [['all','Все'],['lem','Слова Лема']].concat(D.chapters.filter(function(c){ return c.n>0&&c.n<9; }).map(function(c){ return [String(c.n),c.n+'. '+c.title]; })).forEach(function(x){
       var b=el('button','chip',x[1]); b.type='button'; b.dataset.k=x[0]; b.setAttribute('aria-pressed',x[0]==='all'?'true':'false');
-      b.onclick=function(){ chf=x[0]; Array.prototype.forEach.call(chips.children,function(c){ c.setAttribute('aria-pressed',c===b?'true':'false'); }); filt(); }; chips.appendChild(b); });
-    function filt(){ var v=q.value.trim().toLowerCase(); sorted.forEach(function(t){ var okc=chf==='all'||t.secs.some(function(id){ return String(SID[id].ch)===chf; });
-      var okq=!v||(t.name+' '+t.def).toLowerCase().indexOf(v)>-1; cards[t.id].hidden=!(okc&&okq); }); }
+      b.onclick=function(){ set(x[0]); setHash(x[0]==='all'?'#terms':'#terms/'+x[0]); }; chips.appendChild(b); });
+    function set(k){ var b=Array.prototype.filter.call(chips.children,function(c){ return c.dataset.k===k; })[0]||chips.firstChild; chf=b.dataset.k; press(chips,b); filt(); }
+    FILT.terms=set;
+    function filt(){ var v=q.value.trim().toLowerCase(), n=0; sorted.forEach(function(t){ var okc=chf==='all'||(chf==='lem'&&t.lem)||t.secs.some(function(id){ return String(SID[id].ch)===chf; });
+      var okq=!v||(t.name+' '+t.def).toLowerCase().indexOf(v)>-1; cards[t.id].hidden=!(okc&&okq); if(okc&&okq) n++; }); $('t-none').hidden=n>0; }
     q.addEventListener('input',filt);
   })();
 
@@ -192,28 +198,38 @@ function start(D){
     foreBoard($('f-board'));
     var order={yes:0,part:1,open:2,no:3};
     D.forecasts.slice().sort(function(a,b){ return order[a.status]-order[b.status]; }).forEach(function(f){ var c=foreCard(f); cards.push([f,c]); list.appendChild(c); });
-    [['all','Все']].concat(Object.keys(ST).map(function(k){ return [k,ST[k]]; })).forEach(function(x){
+    [['all','Все']].concat(Object.keys(ST).map(function(k){ return [k,cap(ST[k])]; })).forEach(function(x){
       var n=x[0]==='all'?D.forecasts.length:D.forecasts.filter(function(f){ return f.status===x[0]; }).length;
       var b=el('button','chip',x[1]); b.type='button'; b.appendChild(el('span','n',String(n))); b.setAttribute('aria-pressed',x[0]==='all'?'true':'false');
-      b.onclick=function(){ Array.prototype.forEach.call(chips.children,function(c){ c.setAttribute('aria-pressed',c===b?'true':'false'); }); cards.forEach(function(p){ p[1].hidden=!(x[0]==='all'||p[0].status===x[0]); }); };
+      b.dataset.k=x[0]; b.onclick=function(){ set(x[0]); setHash(x[0]==='all'?'#forecast':'#forecast/'+x[0]); };
       chips.appendChild(b); });
+    function set(k){ var b=Array.prototype.filter.call(chips.children,function(c){ return c.dataset.k===k; })[0]||chips.firstChild; k=b.dataset.k; press(chips,b); cards.forEach(function(p){ p[1].hidden=!(k==='all'||p[0].status===k); }); }
+    FILT.forecast=set;
   })();
 
   /* ---------- ЛЮДИ ---------- */
   (function(){
-    var list=$('p-list'), q=$('p-q'), G={author:'Автор и издание',sci:'Учёные',writer:'Писатели',critic:'Критики'}, cards=[];
+    var list=$('p-list'), q=$('p-q'), G={author:'Автор и издание',sci:'Учёные',writer:'Писатели',critic:'Критики'}, cards=[], groups=[];
     Object.keys(G).forEach(function(g){ var ps=D.people.filter(function(p){ return p.group===g; }); if(!ps.length) return; var h=el('h3','pg-h',G[g]); list.appendChild(h);
-      var grid=el('div','pgrid'); ps.forEach(function(p){ var c=personCard(p); cards.push([p,c]); grid.appendChild(c); }); list.appendChild(grid); });
-    q.addEventListener('input',function(){ var v=q.value.trim().toLowerCase(); cards.forEach(function(x){ x[1].hidden=v&&(x[0].name+' '+x[0].who+' '+x[0].inbook).toLowerCase().indexOf(v)<0; }); });
+      var grid=el('div','pgrid'); ps.forEach(function(p){ var c=personCard(p); cards.push([p,c]); grid.appendChild(c); }); list.appendChild(grid); groups.push([h,grid]);
+      if(ps.length>8){ grid.classList.add('cap'); var mb=el('button','chip more-btn','Показать ещё '+(ps.length-8)); mb.type='button'; mb.onclick=uncap; list.appendChild(mb); } });
+    function uncap(){ Array.prototype.forEach.call(list.querySelectorAll('.cap'),function(g){ g.classList.remove('cap'); }); Array.prototype.forEach.call(list.querySelectorAll('.more-btn'),function(b){ b.remove(); }); }
+    FILT.person=function(){ uncap(); if(q.value){ q.value=''; filt(); } };
+    function filt(){ var v=q.value.trim().toLowerCase(), n=0; if(v) uncap(); cards.forEach(function(x){ var off=!!v&&(x[0].name+' '+x[0].who+' '+x[0].inbook).toLowerCase().indexOf(v)<0; x[1].hidden=off; if(!off) n++; });
+      groups.forEach(function(g){ g[0].hidden=!g[1].querySelector('.pcard2:not([hidden])'); }); $('p-none').hidden=n>0; }
+    q.addEventListener('input',filt);
   })();
 
   /* ---------- ЦИТАТЫ ---------- */
   (function(){
-    var list=$('qlist'), chips=$('q-chips'), cur='all';
-    function render(){ list.textContent=''; D.quotes.filter(function(q){ return cur==='all'||q.themes.indexOf(cur)>-1; }).forEach(function(q){ list.appendChild(quoteCard(q)); }); }
+    var list=$('qlist'), chips=$('q-chips'), more=$('q-more'), cur='all', LIM=12, all=false;
+    function render(){ list.textContent=''; var qs=D.quotes.filter(function(q){ return cur==='all'||q.themes.indexOf(cur)>-1; }); (all?qs:qs.slice(0,LIM)).forEach(function(q){ list.appendChild(quoteCard(q)); }); more.hidden=all||qs.length<=LIM; more.textContent='Показать ещё '+(qs.length-LIM); }
+    more.onclick=function(){ all=true; render(); };
+    function set(k){ var b=Array.prototype.filter.call(chips.children,function(c){ return c.dataset.k===k; })[0]||chips.firstChild; if(b.dataset.k!==cur) all=false; cur=b.dataset.k; press(chips,b); render(); }
+    FILT.quotes=set;
     var keys=['all'].concat(Object.keys(D.themes)); keys.forEach(function(k){ var n=k==='all'?D.quotes.length:D.quotes.filter(function(q){ return q.themes.indexOf(k)>-1; }).length; if(!n) return;
       var b=el('button','chip',k==='all'?'Все':D.themes[k]); b.type='button'; b.appendChild(el('span','n',String(n))); b.setAttribute('aria-pressed',k==='all'?'true':'false');
-      b.onclick=function(){ cur=k; Array.prototype.forEach.call(chips.children,function(c){ c.setAttribute('aria-pressed',c===b?'true':'false'); }); render(); }; chips.appendChild(b); });
+      b.dataset.k=k; b.onclick=function(){ set(k); setHash(k==='all'?'#quotes':'#quotes/'+k); }; chips.appendChild(b); });
     render();
   })();
 
@@ -221,9 +237,9 @@ function start(D){
   (function(){
     var wch=$('w-chips'), wsec=$('w-sections'), P={};
     function showW(id){ Object.keys(P).forEach(function(k){ P[k].p.hidden=k!==id; P[k].b.setAttribute('aria-pressed',k===id?'true':'false'); }); LS.set('sum-wsec',id); }
-    D.world.forEach(function(w){ var b=el('button','chip',w.title); b.type='button'; b.appendChild(el('span','n',String(w.items.length))); b.onclick=function(){ showW(w.id); }; wch.appendChild(b);
+    D.world.forEach(function(w){ var b=el('button','chip',w.title); b.type='button'; b.appendChild(el('span','n',String(w.items.length))); b.onclick=function(){ showW(w.id); setHash('#world/'+w.id); }; wch.appendChild(b);
       var p=el('div','block'); if(w.lead){ var hd=el('header'); hd.appendChild(el('p','lead',w.lead)); p.appendChild(hd); } var l=el('div','wrows'); w.items.forEach(function(x){ l.appendChild(worldRow(x)); }); p.appendChild(l); wsec.appendChild(p); P[w.id]={p:p,b:b}; });
-    var sv=LS.get('sum-wsec'); showW(P[sv]?sv:D.world[0].id);
+    var sv=LS.get('sum-wsec'); showW(P[sv]?sv:D.world[0].id); FILT.world=function(k){ if(P[k]) showW(k); };
   })();
 
   /* ---------- КАРТА ИДЕЙ: фокус ---------- */
@@ -234,7 +250,7 @@ function start(D){
     I.nodes.forEach(function(n){ NI[n.id]=n; });
     function nb(id){ var out=[]; I.edges.forEach(function(e){ if(e[0]===id) out.push([e[1],e[2]]); else if(e[1]===id) out.push([e[0],e[2]]); }); return out; }
     function words(s,max){ var L=[], c=''; s.split(' ').forEach(function(x){ if((c+' '+x).trim().length>max&&c){ L.push(c); c=x; } else c=(c+' '+x).trim(); }); if(c) L.push(c); return L; }
-    Object.keys(I.groups).forEach(function(g){ I.nodes.filter(function(n){ return n.g===g; }).forEach(function(n){ var b=el('button','chip',n.name); b.type='button'; b.dataset.id=n.id; b.onclick=function(){ pick(n.id); }; all.appendChild(b); }); });
+    Object.keys(I.groups).forEach(function(g){ I.nodes.filter(function(n){ return n.g===g; }).forEach(function(n){ var b=el('button','chip',n.name); b.type='button'; b.dataset.id=n.id; b.onclick=function(){ user(n.id); }; all.appendChild(b); }); });
     function draw(id){ svg.textContent=''; var cx=180, cy=180, R=104, rs=nb(id), k=rs.length;
       svg.appendChild(S('circle',{cx:cx,cy:cy,r:R,'class':'fo-ring'}));
       rs.forEach(function(x,i){ var t=x[1]==='-', a=-Math.PI/2+i*2*Math.PI/k, x1=cx+R*Math.cos(a), y1=cy+R*Math.sin(a);
@@ -244,18 +260,19 @@ function start(D){
         var c=Math.cos(a), sn=Math.sin(a), mid=Math.abs(c)<.3, anchor=mid?'middle':(c>0?'start':'end'), lx=x1+(mid?0:(c>0?12:-12)), L=words(NI[x[0]].name.replace(/([а-яё]{5,}-)(?=[а-яё]{5,})/gi,'$1 '),11);
         var ly=y1+(mid?(sn>0?30:-14-(L.length-1)*20):6-(L.length-1)*10);
         L.forEach(function(tt,j){ var tx=S('text',{x:lx.toFixed(1),y:(ly+j*20).toFixed(1),'text-anchor':anchor,'class':'fo-t'+(t?' t':'')}); tx.textContent=tt; g.appendChild(tx); });
-        g.addEventListener('click',function(){ pick(x[0]); }); g.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); pick(x[0]); } }); svg.appendChild(g); });
+        g.addEventListener('click',function(){ user(x[0]); }); g.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); user(x[0]); } }); svg.appendChild(g); });
       var L=words(NI[id].name,12), w=Math.max.apply(null,L.map(function(t){ return t.length; }))*11.5+30, h=L.length*25+18;
       svg.appendChild(S('rect',{x:cx-w/2,y:cy-h/2,width:w,height:h,rx:12,'class':'fo-cbg'}));
       L.forEach(function(t,j){ var tx=S('text',{x:cx,y:cy-h/2+30+j*25,'text-anchor':'middle','class':'fo-ct'}); tx.textContent=t; svg.appendChild(tx); });
-      crumbs.textContent=''; if(hist.length>1){ crumbs.appendChild(document.createTextNode('Путь: ')); hist.forEach(function(hh,i){ if(i) crumbs.appendChild(document.createTextNode(' → ')); var b=el('button',null,NI[hh].name); b.type='button'; b.onclick=function(){ hist=hist.slice(0,i); pick(hh); }; crumbs.appendChild(b); }); } }
+      crumbs.textContent=''; if(hist.length>1){ crumbs.appendChild(document.createTextNode('Путь: ')); hist.forEach(function(hh,i){ if(i) crumbs.appendChild(document.createTextNode(' → ')); var b=el('button',null,NI[hh].name); b.type='button'; b.onclick=function(){ hist=hist.slice(0,i); user(hh); }; crumbs.appendChild(b); }); } }
+    function user(id){ pick(id); setHash('#i-'+id); }
     function pick(id){ cur=id; if(hist[hist.length-1]!==id) hist.push(id); if(hist.length>5) hist.shift(); draw(id);
       Array.prototype.forEach.call(all.children,function(b){ var on=b.dataset.id===id; b.setAttribute('aria-pressed',on?'true':'false'); if(on&&all.scrollWidth>all.clientWidth) all.scrollLeft=b.offsetLeft-(all.clientWidth-b.offsetWidth)/2; });
       det.textContent=''; var n=NI[id]; var c=el('div','card idea-card');
-      c.appendChild(el('p','eyebrow',I.groups[n.g])); c.appendChild(el('h4',null,n.name)); c.appendChild(el('p',null,n.short));
-      var tl=el('p','rel'); tl.appendChild(el('span','muted','Понятия: ')); n.terms.forEach(function(t,i){ if(i) tl.appendChild(document.createTextNode(' · ')); tl.appendChild(link('#t-'+t,TID[t].name)); }); c.appendChild(tl);
-      var rs=nb(id); ['+','-'].forEach(function(k){ var xs=rs.filter(function(x){ return x[1]===k; }); if(!xs.length) return; var r=el('p','rel'); r.appendChild(el('span','muted',k==='+'?'Усиливает: ':'Спорит с: '));
-        xs.forEach(function(x,i){ if(i) r.appendChild(document.createTextNode(' · ')); var a=link('#i-'+x[0],NI[x[0]].name); a.onclick=function(e){ e.preventDefault(); pick(x[0]); }; r.appendChild(a); }); c.appendChild(r); });
+      c.appendChild(el('h4',null,n.name)); c.appendChild(el('p',null,n.short));
+      var tl=el('p','rel links'); tl.appendChild(el('span','muted','Понятия: ')); n.terms.forEach(function(t){ tl.appendChild(link('#t-'+t,TID[t].name)); }); c.appendChild(tl);
+      var rs=nb(id); ['+','-'].forEach(function(k){ var xs=rs.filter(function(x){ return x[1]===k; }); if(!xs.length) return; var r=el('p','rel links nbr'); r.appendChild(el('span','muted',k==='+'?'Усиливает: ':'Спорит с: '));
+        xs.forEach(function(x){ var a=link('#i-'+x[0],NI[x[0]].name); a.onclick=function(e){ e.preventDefault(); user(x[0]); }; r.appendChild(a); }); c.appendChild(r); });
       var fs=D.forecasts.filter(function(f){ return f.idea===id; }); if(fs.length){ var fr=el('div','rel fi-list'); fr.appendChild(el('span','muted','Прогнозы:')); fs.forEach(function(f){ var a=link('#f-'+f.id,'','fi'); a.appendChild(dot(f.status)); a.appendChild(el('span',null,f.title+' — '+ST[f.status])); fr.appendChild(a); }); c.appendChild(fr); }
       var sl=el('div','secl'); sl.appendChild(el('span','muted','Где в книге: ')); secLinks(n.secs,sl); c.appendChild(sl); det.appendChild(c); }
     /* маршрут по главам */
@@ -264,7 +281,7 @@ function start(D){
     function mini(id){ var m=el('span','mini'); D.forecasts.filter(function(f){ return f.idea===id; }).sort(function(a,b){ var o={yes:0,part:1,open:2,no:3}; return o[a.status]-o[b.status]; }).forEach(function(f){ m.appendChild(dot(f.status)); }); return m; }
     I.flow.forEach(function(f){ var st=el('div','rt-step'); st.appendChild(el('span','num'+(f.ch===9?' z':''),f.ch===9?'Итог':String(f.ch)));
       var t=el('p','t'); t.appendChild(link('#ch-'+f.ch,f.t)); st.appendChild(t); var box=el('div','rt-ideas');
-      I.nodes.filter(function(n){ return n.ch===f.ch; }).forEach(function(n){ var b=el('button','rt-it'); b.type='button'; b.appendChild(el('span','rt-n',n.name)); b.appendChild(mini(n.id)); b.appendChild(el('span','g',I.groups[n.g])); b.onclick=function(){ pick(n.id); }; rbtn[n.id]=b; box.appendChild(b); });
+      I.nodes.filter(function(n){ return n.ch===f.ch; }).forEach(function(n){ var b=el('button','rt-it'); b.type='button'; b.appendChild(el('span','rt-n',n.name)); b.appendChild(mini(n.id)); b.appendChild(el('span','g',I.groups[n.g])); b.onclick=function(){ user(n.id); }; rbtn[n.id]=b; box.appendChild(b); });
       st.appendChild(box); rt.appendChild(st); });
     function rlines(){ while(rsvg.firstChild) rsvg.removeChild(rsvg.firstChild); if(mode!=='route'||rt.offsetParent===null) return; var box=rt.getBoundingClientRect(); rsvg.setAttribute('height',box.height);
       function C(e){ var r=e.getBoundingClientRect(); return r.top-box.top+r.height/2; }
@@ -285,7 +302,7 @@ function start(D){
     window.addEventListener('resize',function(){ if(mode==='route') rlines(); });
     IREDRAW=function(){ requestAnimationFrame(rlines); };
     var best=I.nodes.slice().sort(function(a,b){ return nb(b.id).length-nb(a.id).length; })[0].id;
-    PICK=function(id){ pick(id); }; basePick(best); setMode(LS.get('sum-imode')==='route'?'route':'focus'); foreBoard($('i-board'));
+    PICK=function(id){ pick(id); }; basePick(best); setMode(LS.get('sum-imode')==='route'?'route':'focus');
   })();
 
   /* ---------- ПОИСК ---------- */
@@ -296,7 +313,7 @@ function start(D){
     D.terms.forEach(function(t){ IDX.push({t:t.name,s:'Понятие',h:'#t-'+t.id,x:(t.name+' '+t.def).toLowerCase(),w:2}); });
     D.people.forEach(function(p){ IDX.push({t:p.name,s:'Человек',h:'#p-'+p.id,x:(p.name+' '+p.who+' '+p.inbook).toLowerCase(),w:2}); });
     D.forecasts.forEach(function(f){ IDX.push({t:f.title,s:'Прогноз',h:'#f-'+f.id,x:(f.title+' '+f.lem+' '+f.now+' '+(f.q?f.q.t:'')).toLowerCase()}); });
-    D.quotes.forEach(function(x){ IDX.push({t:'«'+x.text.slice(0,70)+'…»',s:'Цитата · '+secLabel(SID[x.sec]),h:'#s-'+x.sec,x:x.text.toLowerCase()}); });
+    D.quotes.forEach(function(x){ IDX.push({t:'«'+x.text.slice(0,70)+'…»',s:'Цитата, '+secLabel(SID[x.sec]).toLowerCase(),h:'#s-'+x.sec,x:x.text.toLowerCase()}); });
     function close(){ res.hidden=true; }
     q.addEventListener('input',function(){ var v=q.value.trim().toLowerCase(); res.textContent=''; if(v.length<2){ close(); return; }
       var hits=IDX.map(function(it){ var i=it.x.indexOf(v); if(i<0) return null; var sc=(it.t.toLowerCase().indexOf(v)>-1?10:0)+(it.w||1)-i/10000; return [sc,it]; }).filter(Boolean).sort(function(a,b){ return b[0]-a[0]; }).slice(0,12);
@@ -313,19 +330,20 @@ function start(D){
     VIEWS.forEach(function(v){ $('v-'+v).hidden=v!==view; });
     var tab=view==='sec'?'book':view;
     Array.prototype.forEach.call(document.querySelectorAll('nav.tabbar a'),function(a){ if(a.dataset.tab===tab) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
-    if(target){ var t=$(target); if(t){ if(t.tagName==='DETAILS') t.open=true; t.classList.remove('flash'); void t.offsetWidth; t.classList.add('flash'); setTimeout(function(){ t.scrollIntoView({block:'start'}); },0); return; } }
+    if(target){ var t=$('v-'+view).querySelector('#'+target); if(t){ var od=t.tagName==='DETAILS'?t:t.querySelector('.toc-more'); if(od) od.open=true; t.classList.remove('flash'); void t.offsetWidth; t.classList.add('flash'); setTimeout(function(){ t.scrollIntoView({block:'start'}); },0); return; } }
     window.scrollTo(0,0);
   }
   function route(){
     var h=(location.hash||'').slice(1), m;
     if((m=h.match(/^s-([\w-]+)$/))&&SID[m[1]]){ renderSec(SID[m[1]]); show('sec'); return; }
     if((m=h.match(/^n-([IVX]+)$/))){ var nn=D.notes.filter(function(x){ return x.n===m[1]; })[0]; if(nn){ renderSec(SID[nn.sec]); show('sec','n-'+nn.n); return; } }
-    if((m=h.match(/^t-(\w+)$/))&&TID[m[1]]){ $('t-q').value=''; $('t-q').dispatchEvent(new Event('input')); show('terms','t-'+m[1]); return; }
-    if((m=h.match(/^f-(\w+)$/))&&FID[m[1]]){ var c0=$('f-chips').firstChild; if(c0&&c0.getAttribute('aria-pressed')!=='true') c0.click(); show('forecast','f-'+m[1]); return; }
+    if((m=h.match(/^t-(\w+)$/))&&TID[m[1]]){ $('t-q').value=''; $('t-q').dispatchEvent(new Event('input')); FILT.terms('all'); show('terms','t-'+m[1]); return; }
+    if((m=h.match(/^f-(\w+)$/))&&FID[m[1]]){ FILT.forecast('all'); show('forecast','f-'+m[1]); return; }
     if((m=h.match(/^i-(\w+)$/))&&IDEA[m[1]]){ PICK(m[1]); show('ideas','imode'); IREDRAW(); return; }
-    if((m=h.match(/^p-(\w+)$/))&&PID[m[1]]){ show('people','p-'+m[1]); return; }
+    if((m=h.match(/^p-(\w+)$/))&&PID[m[1]]){ FILT.person(); show('people','p-'+m[1]); return; }
     if((m=h.match(/^ch-(\d)$/))){ show('book','ch-'+m[1]); return; }
     if(h==='sec'){ renderSec(curSec); show('sec'); return; }
+    if((m=h.match(/^(terms|forecast|quotes|world)(?:\/(\w+))?$/))){ FILT[m[1]](m[2]||(m[1]==='world'?'':'all')); show(m[1]); return; }
     show(VIEWS.indexOf(h)>-1?h:'book'); if(h==='ideas') IREDRAW();
   }
   function go(h){ if(location.hash===h) route(); else location.hash=h; }

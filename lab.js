@@ -161,7 +161,7 @@ function Phantomat(){
       var opt=el('div','ph-opt'); var lb=el('label'); var cb=el('input'); cb.type='checkbox'; cb.checked=showMeter;
       cb.onchange=function(){ showMeter=cb.checked; LS.set('ph-meter',showMeter?'on':'off'); };
       lb.appendChild(cb); lb.appendChild(document.createTextNode(' Показывать байесовскую стрелку (без неё труднее)')); opt.appendChild(lb);
-      if(games) opt.appendChild(el('p','muted','Сыграно: '+games+' · выбралось в явь: '+best));
+      if(games) opt.appendChild(el('p','muted','Сыграно: '+games+', выбралось в явь: '+best));
       acts.appendChild(opt);
     }); }
   function choosePlace(p){ clear(); S={place:p}; V.scene('salon',{}); V.mode('real');
@@ -171,7 +171,7 @@ function Phantomat(){
   function tour(){ clear(); V.scene(S.place.id==='rocky'?'peaks':S.place.id,{}); V.mode('lag');
     S.place.tour.forEach(function(t){ para(t); });
     para('Свет гаснет. Кто-то осторожно снимает электроды. «Сеанс окончен, — говорит техник. — Как вам?» Он провожает тебя до дверей и вежливо прощается.');
-    after(function(){ btn('Выйти на улицу →',function(){ start(); },'go'); setTimeout(seeActs,350); }); }
+    after(function(){ btn('Выйти на улицу',function(){ start(); },'go'); setTimeout(seeActs,350); }); }
 
   /* --- уровни --- */
   function start(){
@@ -195,7 +195,7 @@ function Phantomat(){
     setTop(); meter(); after(menu); }
   function menu(){ acts.textContent='';
     var left=DAY1-S.t;
-    Object.keys(ACTS).forEach(function(k){ var a=ACTS[k]; if(S.used[k]) return; var b=hintBtn(a.name+' · '+a.cost+' ч',a.hint,function(){ act(k); }); if(a.cost>left) b.disabled=true; });
+    Object.keys(ACTS).forEach(function(k){ var a=ACTS[k]; if(S.used[k]) return; var b=hintBtn(a.name+', '+a.cost+' ч',a.hint,function(){ act(k); }); if(a.cost>left) b.disabled=true; });
     var dec=el('div','ph-dec'); acts.appendChild(dec);
     var b1=el('button','ph-b dec','Это спектакль'), b2=el('button','ph-b dec','Это реальность');
     [b1,b2].forEach(function(b,i){ b.type='button'; dec.appendChild(b); b.onclick=function(){ if(b.dataset.arm){ decide(i===0); } else { [b1,b2].forEach(function(x){ delete x.dataset.arm; x.classList.remove('arm'); }); b.dataset.arm=1; b.classList.add('arm'); b.textContent=(i===0?'Точно спектакль?':'Точно реальность?')+' Нажми ещё раз'; } }; });
@@ -232,7 +232,7 @@ function Phantomat(){
       if(S.k===1){ q('wake'); q('levels'); }
       if(S.k===2) q('chess');
       para('Ты возвращаешься домой, ложишься спать. Утром…');
-      after(function(){ btn('Проснуться →',level,'go'); setTimeout(seeActs,350); });
+      after(function(){ btn('Проснуться',level,'go'); setTimeout(seeActs,350); });
       return; }
     end(spect); }
 
@@ -277,7 +277,7 @@ function Phantomat(){
     if(S.told) r.appendChild(quote(Q.friend[0],Q.friend[1]));
     if(S.levels.length>1) r.appendChild(quote(Q.squat2[0],Q.squat2[1]));
     r.appendChild(quote(Q.alone[0],Q.alone[1]));
-    var more=el('p','muted'); more.appendChild(document.createTextNode('Всё это у Лема: ')); more.appendChild(secA('6b','«Фантоматическая машина»')); more.appendChild(document.createTextNode(' и ')); more.appendChild(secA('6d','«Пределы фантоматики»')); more.appendChild(document.createTextNode('. Сегодня похожий спор ведут о «гипотезе симуляции»: ')); var fa=el('a','chl','прогноз «Сотворённые миры»'); fa.href='index.html#f-simulation'; more.appendChild(fa); more.appendChild(document.createTextNode('.')); r.appendChild(more);
+    var more=el('p','muted links'); more.appendChild(document.createTextNode('Всё это у Лема: ')); more.appendChild(secA('6b','«Фантоматическая машина»')); more.appendChild(document.createTextNode(' и ')); more.appendChild(secA('6d','«Пределы фантоматики»')); more.appendChild(document.createTextNode('. Сегодня похожий спор ведут о «гипотезе симуляции»: ')); var fa=el('a','chl','прогноз «Сотворённые миры»'); fa.href='index.html#f-simulation'; more.appendChild(fa); more.appendChild(document.createTextNode('.')); r.appendChild(more);
     after(function(){ btn('Ещё сеанс',intro,'go'); }); }
   function spark(Ls,real){ var w=220,h=36,NS='http://www.w3.org/2000/svg', s=document.createElementNS(NS,'svg'); s.setAttribute('viewBox','0 0 '+w+' '+h); s.setAttribute('class','rv-sp'); s.setAttribute('aria-label','Стрелка за день');
     var mid=document.createElementNS(NS,'line'); mid.setAttribute('x1',0); mid.setAttribute('x2',w); mid.setAttribute('y1',h/2); mid.setAttribute('y2',h/2); mid.setAttribute('class','m'); s.appendChild(mid);
@@ -337,8 +337,7 @@ function Silence(){
     var N=Math.min(W,W*L/TG), d=N>0?Math.pow(V/N,1/3):Infinity, Nl=W*q*TLONG/TG; if(L>=TLONG) Nl=Math.max(Nl,N);
     return {W:W,L:L,q:q,N:N,d:d,Nl:Nl,P1:1-Math.exp(-Nl)}; }
   function upd(){ SL.forEach(function(s){ s.v.textContent=s.show(st[s.key]); }); var r=calc(); out.textContent='';
-    function row(k,v,sub){ var p=el('div','so'); p.appendChild(el('span',null,k)); p.appendChild(el('b',null,v)); if(sub) p.appendChild(el('small',null,sub)); out.appendChild(p); }
-    row('Живут одновременно с нами',r.N<1?'меньше одной':'≈ '+fmt(r.N),r.N<1?'скорее всего, сейчас мы одни':'включая нас');
+    function row(k,v){ var p=el('div','so'); p.appendChild(el('span',null,k)); p.appendChild(el('b',null,v)); out.appendChild(p); }
     row('До ближайших соседей',r.d>1e5?'дальше края Галактики':'≈ '+fmt(r.d)+' св. лет');
     row('Ответ на вопрос придёт через',r.d>1e5?'—':years(2*r.d));
     var v=el('p','verdict'); out.appendChild(v);
@@ -347,7 +346,7 @@ function Silence(){
     else if(!st.exp&&r.Nl>=0.5){ v.textContent='Долгожители есть, но не строят звёздных машин и не шлют зондов. Тишина объяснима: это гипотеза III, к которой Лем склоняется и из которой растёт вся остальная книга.'; v.className='verdict'; }
     else { v.textContent='Тишина объяснима: соседи далеко или их нет. Но Лем возражает: статистика не может запретить исключения, кто-то должен был уцелеть.'; v.className='verdict'; }
     cap.textContent=r.N<1?'Сейчас в Галактике, скорее всего, никого, кроме нас.':'Точки — цивилизации, живущие сейчас'+(r.N>900?' (показано 900 из '+fmt(r.N)+')':'')+'. Кольцо — расстояние до ближайших соседей.';
-    var big=$('si-big'); big.textContent=''; big.appendChild(el('b',null,r.N<1?'0':'≈ '+fmt(r.N))); big.appendChild(el('span',null,r.N<1?'кроме нас — никого':'цивилизаций живут сейчас'));
+    var big=$('si-big'); big.textContent=''; big.appendChild(el('b',null,r.N<1?'0':'≈ '+fmt(r.N))); big.appendChild(el('span',null,r.N<1?'кроме нас — никого':'живут сейчас, вместе с нами'));
     G.set(r,st.exp); }
   /* --- галактика на canvas --- */
   var G=(function(){ var ctx=cv.getContext('2d'), W=0,H=0,R=0,dpr=1, stars=null, civ=[], bub=[], ring=0, raf=0, t0=performance.now(), ink='#eee', bg='#0e0e0e', SQ=.62, OM=.025;
@@ -368,7 +367,7 @@ function Silence(){
       bub.forEach(function(b){ var g=Math.min(1,(t-b.t)/7); if(g<=0) return; var p=P(b.r,b.th,t); ctx.globalAlpha=.13; ctx.beginPath(); ctx.ellipse(p[0],p[1],g*R*1.15,g*R*1.15*SQ,0,0,7); ctx.fill(); ctx.globalAlpha=.6; ctx.lineWidth=1.2; ctx.stroke();
         ctx.globalAlpha=.35; for(var k=1;k<4;k++){ var gg=((t*.25+k/4)%1)*g; ctx.beginPath(); ctx.ellipse(p[0],p[1],gg*R*1.15,gg*R*1.15*SQ,0,0,7); ctx.stroke(); } });
       var u=P(US[0],US[1],t), pl=.5+.5*Math.sin(t*3); ctx.globalAlpha=1; ctx.beginPath(); ctx.arc(u[0],u[1],3.2,0,7); ctx.fill(); ctx.globalAlpha=.6*pl; ctx.beginPath(); ctx.arc(u[0],u[1],6+pl*4,0,7); ctx.lineWidth=1; ctx.stroke();
-      ctx.globalAlpha=1; ctx.font='600 12px JetBrains Mono, monospace'; ctx.fillText('мы',u[0]+9,u[1]-8);
+      ctx.globalAlpha=1; ctx.font='600 12px Golos Text, sans-serif'; ctx.fillText('мы',u[0]+9,u[1]-8);
       if(ring>0){ ctx.globalAlpha=.75; ctx.setLineDash([3,4]); ctx.beginPath(); ctx.ellipse(u[0],u[1],ring*R,ring*R*SQ,0,0,7); ctx.stroke(); ctx.setLineDash([]); }
       ctx.globalAlpha=1; }
     window.addEventListener('resize',function(){ size(); });
@@ -387,7 +386,7 @@ function Silence(){
   notes.appendChild(quote('Почему же отсутствуют сигналы таких цивилизаций, проявления их гигантской астроинженерной деятельности, сделанные ими бесчисленные информационные зонды, бороздящие космическое пространство, саморазмножающиеся автоматы, проникающие в самые отдаленные уголки нашей звездной системы? Одним словом, почему мы не наблюдаем «чудес»?','3c'));
   notes.appendChild(note('reading','Модель упрощена нами: Лем формул не даёт. Мы подобрали объём «обитаемой» Галактики так, чтобы при миллиарде миров и 6500 годах жизни получалась тысяча световых лет, как у фон Хорнера. При 100 млн лет та же модель даёт ~40 св. лет; у Лема «около 50».'));
   notes.appendChild(note('fact','Сегодня это называют парадоксом Ферми. За 60 с лишним лет поиска подтверждённых сигналов нет; планеты у других звёзд, в которых Лем сомневался, найдены тысячами.'));
-  var more=el('p','muted'); more.appendChild(document.createTextNode('У Лема: ')); ['3c','3d','3h','3i'].forEach(function(id,i){ if(i) more.appendChild(document.createTextNode(' · ')); more.appendChild(secA(id,{'3c':'Статистика цивилизаций','3d':'Катастрофизм','3h':'Гипотезы','3i':'Votum separatum'}[id])); }); notes.appendChild(more);
+  var more=el('p','muted links'); more.appendChild(document.createTextNode('У Лема: ')); ['3c','3d','3h','3i'].forEach(function(id,i){ more.appendChild(secA(id,{'3c':'Статистика цивилизаций','3d':'Катастрофизм','3h':'Гипотезы','3i':'Votum separatum'}[id])); }); notes.appendChild(more);
 }
 
 /* ======================================================================
@@ -429,7 +428,7 @@ function Megabit(){
   n.appendChild(note('fact','Экономисты Блум, Джонс, Ван Ринен и Уэбб (статья «Are Ideas Getting Harder to Find?», 2020) посчитали: число исследователей в США выросло с 1930-х более чем в 20 раз, а их совокупная продуктивность упала в 41 раз. Это падение вдвое примерно за 16 лет.'));
   n.appendChild(note('fact','Сами публикации растут на ~4% в год, удвоение примерно за 17 лет (Борнман и соавторы, 2021). Миллиона журналов к 2000 году, как ждал Лем, не случилось, а статей — миллионы в год.'));
   n.appendChild(note('reading','Лем угадал не катастрофу, а цену: экспонента не оборвалась, но каждое следующее открытие стоит всё больше людей. Его «превентивная мера», машины-исследователи, — это сегодняшний разговор об ИИ в науке.'));
-  var more=el('p','muted'); more.appendChild(document.createTextNode('У Лема: ')); more.appendChild(secA('4a','«Возвращение на Землю»')); more.appendChild(document.createTextNode(' · ')); more.appendChild(secA('4b','«Мегабитовая бомба»')); more.appendChild(document.createTextNode(' · ')); var fa=el('a','chl','прогноз «Экспонента науки»'); fa.href='index.html#f-science'; more.appendChild(fa); n.appendChild(more);
+  var more=el('p','muted links'); more.appendChild(document.createTextNode('У Лема: ')); more.appendChild(secA('4a','«Возвращение на Землю»')); more.appendChild(secA('4b','«Мегабитовая бомба»')); var fa=el('a','chl','прогноз «Экспонента науки»'); fa.href='index.html#f-science'; more.appendChild(fa); n.appendChild(more);
   Lottery();
 }
 
