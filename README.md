@@ -12,7 +12,7 @@
 | `style.css` | Базовые стили (общие с «К востоку от Эдема») |
 | `summa.css` | Стили этого сайта |
 | `theme.js` | Темы оформления, выбор в `localStorage` |
-| `app.js` | Рендер из `data.json`, маршруты `#book`, `#s-6a`, `#t-phantomatics`, `#f-vr`, `#p-wiener`, `#terms`, `#forecast`, `#ideas`, `#people`, `#quotes`, `#world` |
+| `app.js` | Рендер из `data.json`, маршруты `#book`, `#s-6a`, `#t-phantomatics`, `#f-vr`, `#p-wiener`, `#terms`, `#forecast`, `#ideas`, `#people`, `#quotes`, `#world`; фильтр вкладки в адресе: `#forecast/part`, `#quotes/faith`, `#terms/lem`, `#world/era` |
 | `data.json` | Весь контент |
 | `phscene.js` | Рисованный мир «Фантомата»: сцены (улица, комната, кабинет, салон, экскурсии) на canvas, дизеринг в два тона темы, режимы машины `real / crude / lag / subtle` (вне взгляда каркас или рябь) |
 | `lab.html`, `lab.js`, `lab.css` | «Опыты»: игра «Фантомат» (гл. 6), «Молчание Вселенной» (гл. 3), «Мегабитовая бомба» и «Лотерея науки» (гл. 4). Тексты и цитаты прямо в `lab.js`, у каждой цитаты id раздела. Маршруты `lab.html#phantomat`, `#silence`, `#megabit`, `#farm` |

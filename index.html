@@ -9,17 +9,17 @@
 <script>(function(){var m='light';try{m=localStorage.getItem('sum-theme-mode')||'light';}catch(e){}if(m!=='auto')document.documentElement.setAttribute('data-theme',m);})();</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;1,500&family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="style.css?v=1">
-<link rel="stylesheet" href="summa.css?v=9">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya:ital,wght@0,500;0,700;1,500&family=Golos+Text:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="summa.css?v=10">
 </head>
 <body>
 <header class="top">
   <div class="wrap">
-    <div class="top-row"><p class="eyebrow">Спутник к книге · Станислав Лем, 1964</p><button class="theme-btn" id="theme-btn" type="button" aria-label="Тема оформления"></button></div>
     <div class="brand">
       <h1>Сумма <em>технологии</em></h1>
       <div class="gsearch"><input class="search" id="gq" type="search" placeholder="Поиск по сайту" aria-label="Поиск по сайту" autocomplete="off"><div class="gres" id="gres" hidden></div></div>
+      <button class="theme-btn" id="theme-btn" type="button" aria-label="Тема оформления"></button>
     </div>
   </div>
 </header>
@@ -42,20 +42,19 @@
   <section class="view" id="v-book" data-view="book" hidden>
     <div class="wrap">
       <div class="block intro">
-        <p class="lead big">Самая смелая нефантастическая книга Лема: о будущем цивилизации, которое он не предсказывает, а очерчивает. Виртуальная реальность, машины-«чёрные ящики», информационный взрыв, генная перестройка человека — за полвека до того, как это стало новостями.</p>
-        <div class="stats" id="stats"></div>
-        <a class="lab-teaser" href="lab.html#farm"><span class="lc-k">Новое · Опыты</span><b>Инфоферма: вырасти теорию</b><span>Опыт по седьмой главе. В резервуаре 400 случайных теорий и сито из фактов. Посмотри, выживет ли хоть одна.</span></a>
+        <p class="lead big">Книга Станислава Лема 1964 года о том, что возможно в будущем цивилизации: виртуальная реальность, машины-«чёрные ящики», информационный взрыв, генная перестройка человека.</p>
+        <a class="lab-teaser" href="lab.html#farm"><b>Опыт «Инфоферма»</b><span>В резервуаре 400 случайных теорий и сито из фактов. Посмотри, выживет ли хоть одна.</span></a>
       </div>
       <div class="block">
-        <header><h2>Логика книги</h2><p class="lead">Восемь глав складываются в одну цепочку рассуждений.</p></header>
+        <header><h2>Логика книги</h2></header>
         <ol class="flow" id="flow"></ol>
       </div>
       <div class="block">
-        <header><h2>Оглавление</h2><p class="lead">Каждый раздел: суть в одной фразе, краткий пересказ, понятия, люди, цитаты и что из этого сбылось.</p></header>
+        <header><h2>Оглавление</h2></header>
         <div id="toc"></div>
       </div>
       <div class="block">
-        <header><h2>Примечания Лема</h2><p class="lead">Шестнадцать отступлений, которые он вынес в конец книги: от марсианина в пробке до пятисот психологов.</p></header>
+        <header><h2>Примечания Лема</h2><p class="lead">Отступления, которые он вынес в конец книги.</p></header>
         <div class="card chap"><ol class="slist nlist" id="notes-list"></ol></div>
       </div>
     </div>
@@ -71,20 +70,19 @@
         <div class="cp-grid sgrid" id="cp-grid" hidden></div>
       </div>
       <div class="ch-head">
-        <p class="eyebrow" id="s-eyebrow"></p>
         <h2 id="s-title"></h2>
         <p class="thesis" id="s-thesis"></p>
       </div>
       <div class="block"><ul class="summary" id="s-summary"></ul></div>
-      <div class="block" id="s-lab" hidden><a class="lab-teaser" href="lab.html#farm"><span class="lc-k">Опыт</span><b>Инфоферма</b><span>Резервуар из этого раздела, живьём: 400 теорий, сито и поколение за поколением.</span></a></div>
-      <div class="block" id="s-d-block" hidden><header><h3>Подробно: ход мысли</h3></header><ol class="deep" id="s-deep"></ol></div>
+      <div class="block" id="s-lab" hidden><a class="lab-teaser" href="lab.html#farm"><b>Опыт «Инфоферма»</b><span>Резервуар из этого раздела: 400 теорий, сито и поколение за поколением.</span></a></div>
+      <div class="block" id="s-d-block" hidden><header><h3>Ход мысли</h3></header><ol class="deep" id="s-deep"></ol></div>
       <div class="block" id="s-n-block" hidden><header><h3 id="s-n-title">Примечание Лема</h3></header><div class="flist" id="s-notes"></div></div>
       <div class="block" id="s-t-block"><header><h3>Понятия</h3></header><div class="tlist" id="s-terms"></div></div>
-      <div class="block" id="s-f-block"><header><h3>Что из этого сбылось</h3><p class="lead"><span class="kind fact">Факт</span> о сегодняшнем дне отдельно от <span class="kind reading">Трактовки</span>.</p></header><div class="flist" id="s-fore"></div></div>
+      <div class="block" id="s-f-block"><header><h3>Что из этого сбылось</h3></header><div class="flist" id="s-fore"></div></div>
       <div class="block" id="s-q-block"><header><h3>Цитаты</h3></header><div class="quotes" id="s-quotes"></div></div>
       <div class="block" id="s-p-block"><header><h3>Люди раздела</h3></header><div class="pchips" id="s-people"></div></div>
       <div class="block" id="s-w-block"><header><h3>Контекст</h3></header><div class="wrows" id="s-world"></div></div>
-      <div class="ch-nav"><button type="button" id="s-prev">← Предыдущий</button><button type="button" id="s-next">Следующий →</button></div>
+      <div class="ch-nav"><button type="button" id="s-prev">Предыдущий раздел</button><button type="button" id="s-next">Следующий раздел</button></div>
     </div>
   </section>
 
@@ -92,10 +90,11 @@
   <section class="view" id="v-terms" data-view="terms" hidden>
     <div class="wrap">
       <div class="block">
-        <header><h2>Понятия</h2><p class="lead">Словарь книги. <b>Л</b> — слово или идея самого Лема, остальное — термины науки, которыми он пользуется. Нажми, чтобы раскрыть.</p></header>
+        <header><h2>Понятия</h2><p class="lead">Слова, которые придумал Лем, и термины науки, которыми он пользуется.</p></header>
         <input class="search" id="t-q" type="search" placeholder="Найти понятие" aria-label="Найти понятие" autocomplete="off">
-        <div class="chips" id="t-chips" role="group" aria-label="Главы"></div>
+        <div class="chips" id="t-chips" role="group" aria-label="Фильтр понятий"></div>
         <div class="tlist big" id="t-list"></div>
+        <p class="muted" id="t-none" hidden>Ничего не нашлось</p>
       </div>
     </div>
   </section>
@@ -104,8 +103,8 @@
   <section class="view" id="v-forecast" data-view="forecast" hidden>
     <div class="wrap">
       <div class="block">
-        <header><h2>Прогнозы и сегодня</h2><p class="lead">Что Лем допускал в 1964 году и где мы сейчас (конец 2026). Лем сам говорил, что не предсказывает, а очерчивает возможное, так что «сбылось» — наша оценка, не его ставка.</p></header>
-        <details class="fboard card" open><summary>Из каких идей растут прогнозы</summary><div id="f-board"></div></details>
+        <header><h2>Прогнозы и сегодня</h2><p class="lead">Что Лем допускал в 1964 году и где мы сейчас, в конце 2026. Сам он ничего не предсказывал, «сбылось» — наша оценка.</p></header>
+        <details class="fboard card"><summary>Из каких идей растут прогнозы</summary><div id="f-board"></div></details>
         <div class="chips" id="f-chips" role="group" aria-label="Статус"></div>
         <div class="flist" id="f-list"></div>
       </div>
@@ -128,7 +127,6 @@
         </div>
         <div class="rt" id="idea-route" hidden><svg class="rt-svg" id="rt-svg" aria-hidden="true"></svg></div>
         <div id="idea-detail" aria-live="polite"></div>
-        <div class="block-sub"><h3 class="pg-h">Идеи и прогнозы</h3><p class="muted">Каждый кружок — прогноз, выросший из идеи. Нажми, чтобы открыть.</p><div id="i-board" class="fboard-in"></div></div>
       </div>
     </div>
   </section>
@@ -137,9 +135,10 @@
   <section class="view" id="v-people" data-view="people" hidden>
     <div class="wrap">
       <div class="block">
-        <header><h2>Люди книги</h2><p class="lead">Учёные, писатели и философы, на которых Лем опирается или с которыми спорит. Под каждым — разделы, где он появляется.</p></header>
+        <header><h2>Люди книги</h2><p class="lead">Учёные, писатели и философы, на которых Лем опирается или с которыми спорит.</p></header>
         <input class="search" id="p-q" type="search" placeholder="Найти человека" aria-label="Найти человека" autocomplete="off">
         <div class="plist" id="p-list"></div>
+        <p class="muted" id="p-none" hidden>Никого не нашлось</p>
       </div>
     </div>
   </section>
@@ -148,9 +147,10 @@
   <section class="view" id="v-quotes" data-view="quotes" hidden>
     <div class="wrap">
       <div class="block">
-        <header><h2>Цитаты</h2><p class="lead">Выбор Claude по всей книге, в русском переводе 1968 года. Под каждой — зачем она здесь.</p></header>
+        <header><h2>Цитаты</h2><p class="lead">Русский перевод 1968 года. Цитаты выбрал Claude.</p></header>
         <div class="chips" id="q-chips" role="group" aria-label="Темы"></div>
         <div class="quotes" id="qlist"></div>
+        <button type="button" class="chip more-btn" id="q-more" hidden></button>
       </div>
     </div>
   </section>
@@ -159,16 +159,16 @@
   <section class="view" id="v-world" data-view="world" hidden>
     <div class="wrap">
       <div class="block">
-        <header><h2>Эпоха</h2><p class="lead">Книга, её время, что было потом и как её читали. Нажми на строку, чтобы раскрыть.</p></header>
+        <header><h2>Эпоха</h2></header>
         <div class="chips" id="w-chips" role="toolbar" aria-label="Разделы эпохи"></div>
       </div>
       <div id="w-sections"></div>
     </div>
   </section>
 </main>
-<footer class="foot"><div class="wrap"><a href="method.html">Как это сделано?</a> · <a href="https://github.com/samvelkoch/summa-technologiae">Код на GitHub</a></div></footer>
+<footer class="foot"><div class="wrap"><a href="method.html">Как это сделано</a><a href="https://github.com/samvelkoch/summa-technologiae">Код на GitHub</a></div></footer>
 
-<script src="theme.js?v=1"></script>
-<script src="app.js?v=7" defer></script>
+<script src="theme.js?v=2"></script>
+<script src="app.js?v=8" defer></script>
 </body>
 </html>

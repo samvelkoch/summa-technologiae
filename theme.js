@@ -1,12 +1,12 @@
 (function(){
   var KEY='sum-theme-mode';
   var T={
-    light:{name:'Светлая',hint:'белый фон',bg:'#f5f5f5',ink:'#1a1a1a'},
-    sepia:{name:'Сепия',hint:'светлый кофе',bg:'#efe7dd',ink:'#3a2f28'},
-    gray:{name:'Серая',hint:'мягкий контраст',bg:'#e2e2df',ink:'#2a2a2a'},
-    dark:{name:'Тёмная',hint:'чёрный фон',bg:'#121212',ink:'#e8e8e8'},
-    night:{name:'Ночная сепия',hint:'читать в темноте',bg:'#1c1711',ink:'#e4d6bc'},
-    auto:{name:'Как в системе',hint:'светлая или тёмная',bg:'linear-gradient(135deg,#f5f5f5 50%,#121212 50%)',ink:'#777'}
+    light:{name:'Светлая',bg:'#f5f5f5',ink:'#1a1a1a'},
+    sepia:{name:'Сепия',bg:'#efe7dd',ink:'#3a2f28'},
+    gray:{name:'Серая',bg:'#e2e2df',ink:'#2a2a2a'},
+    dark:{name:'Тёмная',bg:'#121212',ink:'#e8e8e8'},
+    night:{name:'Ночная сепия',bg:'#1c1711',ink:'#e4d6bc'},
+    auto:{name:'Как в системе',bg:'linear-gradient(135deg,#f5f5f5 50%,#121212 50%)',ink:'#777'}
   };
   var order=['light','sepia','gray','dark','night','auto'];
   function get(){ try{ var m=localStorage.getItem(KEY); return T[m]?m:'light'; }catch(e){ return 'light'; } }
@@ -23,7 +23,7 @@
     b.setAttribute('aria-haspopup','true'); b.setAttribute('aria-expanded','false');
     var menu=document.createElement('div'); menu.id='theme-menu'; menu.className='theme-menu'; menu.setAttribute('role','menu'); menu.hidden=true;
     order.forEach(function(k){ var o=document.createElement('button'); o.type='button'; o.dataset.m=k; o.setAttribute('role','menuitemradio');
-      o.innerHTML='<span class="sw" style="background:'+T[k].bg+';color:'+T[k].ink+'">Аа</span><span>'+T[k].name+'<small>'+T[k].hint+'</small></span>'; menu.appendChild(o); });
+      o.innerHTML='<span class="sw" style="background:'+T[k].bg+';color:'+T[k].ink+'">Аа</span><span>'+T[k].name+'</span>'; menu.appendChild(o); });
     w.appendChild(menu);
   }
   function toggle(open){ var menu=document.getElementById('theme-menu'), b=document.getElementById('theme-btn'); if(!menu) return; menu.hidden=!open; b.setAttribute('aria-expanded',open?'true':'false'); }
